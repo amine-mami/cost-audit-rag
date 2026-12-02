@@ -20,7 +20,7 @@ Goals
 - An evaluation that compares retrieval against the interchange actually charged in real transaction extracts.
 
 Non-goals (v1)
-- Scheme fees and acquirer markup (no public formula; the user holds no files for them yet). The API takes `fee_layer: interchange` only and rejects other values.
+- Scheme fees and acquirer markup (no public formula; the user holds no files for them yet). The API has no fee-layer field: it only ever answers for interchange.
 - Computing fees, rates or variances.
 - Amex, Diners, and other closed-loop networks (their "interchange" is a contractual discount rate). Discover and UnionPay only where a published table exists in the corpus.
 - Authentication, multi-user, deployment beyond a local Docker service.
@@ -28,7 +28,7 @@ Non-goals (v1)
 Anti-goals (a technically working build that still fails)
 - Citing the latest table for a transaction that predates it, without saying so.
 - Returning a quoted rate that is not verbatim in the cited chunk.
-- Sending confidential material (anything under `corpus/inbox/`, doc_type `acquirer_fee`, card numbers, merchant IDs) to the LLM provider.
+- Sending confidential material (acquirer fee schedules saved under `corpus/inbox/`, doc_type `acquirer_fee`, documents marked confidential, card numbers, merchant IDs) to the LLM provider. Public scheme tables saved by hand in the inbox are not confidential.
 
 ## 3. Starting point (verified on 2026-12-01)
 
@@ -68,7 +68,6 @@ C. Similarity over the transaction rendered as text. Ranks by wording, not by wh
 | `channel` | `card_present` \| `card_not_present` \| `unknown` | |
 | `mcc` | 4 digits, optional | |
 | `transaction_type` | `sale` \| `refund` | default `sale` |
-| `fee_layer` | `interchange` | the only accepted value in v1 |
 
 Response, always HTTP 200 for a well-formed request:
 
@@ -88,7 +87,7 @@ A malformed request returns 422. LLM or database unavailable returns 503.
 |---|---|---|---|---|
 | `domestic` | same country | visa-europe "Interchange fees by country: X" (or the country's own source: visa-us, visa-canada, visa-colombia, ...) | mastercard-europe "X intra-location" (mastercard-us, ...) | cap regulation of that country (US: fed-regulation-ii) |
 | `intra_eea` | both EEA, different | visa-europe Intra EEA | mastercard-europe Intra-EEA | eu-ifr |
-| `inbound_inter_regional` | merchant EEA, issuer outside EEA (UK counts as outside) | visa-europe Inter EEA | mastercard-europe EEA inbound interregional, Undertaking to the European Commission | |
+| `inbound_inter_regional` | merchant EEA, issuer outside EEA (UK counts as outside) | visa-europe Inter EEA | mastercard-europe EEA inbound interregional, Undertaking to the European Commission | none: the PSR's UK-EEA cap concerns payments to UK merchants with EEA cards |
 | `uk_eea` | one side UK, the other EEA | to be established from the corpus | to be established from the corpus | uk-psr-cross-border-review, uk-psr-cross-border-cap-consultation |
 | other | | no rule: `no_rule`, unless the generic domestic rule applies (a source whose `country_hint` contains the merchant country and issuer country equals merchant country) | | |
 
@@ -98,10 +97,10 @@ Router scope in v1: the Europe classes above, US domestic, and the generic domes
 
 ### 5.3 Version in force
 
-- Each chunk gets `valid_from`: the last "Valid from" date found in the chunk text before its first table row (a "supersedes", footer or page-header date does not count), else inherited from the previous chunk of the same document version until a new one appears, else null. Precedence for a section's validity: `corpus/version_overrides.yaml` entry, then the table's own "Valid from" date, then `snapshot_at`. `effective_date_hint` from the manifest stays in the context line but is never used to select a version.
-- Each document version gets `snapshot_at` (Wayback timestamp) when fetched from the archive.
+- Each chunk gets `valid_from`: the last "Valid from" date found in the chunk text above its first table's body (the table's header rows count: Mastercard PDFs put the label in the first row) (a "supersedes", footer or page-header date does not count), else inherited from the previous chunk of the same document version until a new one appears, else null. Precedence for a section's validity: `corpus/version_overrides.yaml` entry, then the table's own "Valid from" date, then `snapshot_at`. `effective_date_hint` from the manifest stays in the context line but is never used to select a version.
+- Each document version gets `snapshot_at`: the first Wayback capture of its exact bytes (`archived_since` in the manifest, matched by the archive's SHA-1 digest), else the capture it was fetched from. It dates versions that carry no "Valid from" and must never be the latest capture or the crawl date, or an old release that stayed online would look newer than its successor.
 - `family_key` identifies a document across versions and renamed files: (scheme, geography family, country), derived from `source_id`, `country_hint` and the title pattern.
-- Selection before the LLM: among candidate sections, group by (`family_key`, heading path); within a group keep the section with the greatest `valid_from` <= `rate_date`; duplicates of the same table in several document versions collapse to one. Sections with null `valid_from` are kept after dated ones and marked `undated`. A section with an empty heading is not grouped: only the `valid_from` <= `rate_date` test applies to it, and it is sent to the judge with its `valid_from`, newest first. If a group has only sections valid after `rate_date`, it yields no candidate; if that empties the list the reason is `no_version_in_force`.
+- Selection before the LLM: among candidate sections, group by (`family_key`, heading path); in a group the document version holding the greatest `valid_from` <= `rate_date` wins and keeps all its chunks valid on that date (one version can hold a consumer table valid since 2022 and a commercial one valid since 2026 under one heading); copies of the same table in other versions collapse. An undated section is dropped when every dated section of its family comes after `rate_date`. Sections with null `valid_from` are kept after dated ones and marked `undated`. A section with an empty heading is not grouped: only the `valid_from` <= `rate_date` test applies to it, and it is sent to the judge with its `valid_from`, newest first. If a group has only sections valid after `rate_date`, it yields no candidate. The reason is derived from the rate-table search (the regulatory-cap search only when the class has no rate table): nothing found is `no_candidates`, found but none in force is `no_version_in_force`, and the judge is not called; a regulation in force never stands in for a missing table.
 - Fixtures that must pass: the Mastercard Belgium document with `rate_date` 2026-05-01 picks the table valid 2024-04-01; with 2026-11-02 it picks the table valid 2026-11-01.
 - The old `current` flag and its "superseded excluded" behaviour go away; version selection is by date.
 
@@ -126,7 +125,7 @@ Router scope in v1: the Europe classes above, US domestic, and the generic domes
 ### 5.6 Corpus completion
 
 - Coverage matrix command: rows are (scheme, geography class, merchant country) for the v1 scope below, columns are months from 2025-01 to 2026-12; each cell says which document version and which table covers it, or `GAP`. Scope for v1: merchant countries in Europe (EEA, UK, CH) and the US with full class coverage; every other country that has at least a domestic source via the generic rule; countries with no public source (e.g. Philippines) listed as `no_public_source`.
-- History capture: a `crawl.py` mode that, for every document URL (live or archived), lists all Wayback captures from 2025-01-01 with digest collapsing, fetches each distinct version, and stores it as a normal manifest record with its `wayback_snapshot`. Politeness rules stay as they are (spacing, robots, honest user agent). The window starts 2025-01-01 so the March 2025 GGH sample can be evaluated against the tables in force then.
+- History capture: a `crawl.py` mode that, for every stored document URL and for every earlier capture of a source's listing page (older files are found through old listings), lists the Wayback captures with digest collapsing (the run in force on 2025-01-01 and every later one), fetches each version it does not already hold, and stores it as a normal manifest record. Every version, stored or new, is dated by the first capture of its exact bytes (`archived_since`); a version already stored is matched by digest, only dated, and otherwise left untouched. Rulebooks and surveys are skipped. Politeness rules stay as they are (spacing, robots, honest user agent). The window starts 2025-01-01 so the March 2025 GGH sample can be evaluated against the tables in force then.
 - A reviewed `corpus/version_overrides.yaml` (committed) lets a human set `family_key`, `valid_from` and `confidential` per document when extraction is wrong or absent.
 - Gaps the crawler cannot close (Mastercard Canada, Australia, Colombia PDFs blocked to automated clients, any class with no archived copy) are written to `docs/manual-downloads.md` with the exact URL and the `corpus/inbox/<source>/` target, extending the README table. The user saves those files.
 - New seeds are added only for Visa and Mastercard interchange documents the matrix proves missing and that a public URL provides.
@@ -174,3 +173,13 @@ File and module layout (follow the repo's flat-module style, split `rag.py` wher
 - "Valid from" extraction from PDFs that glue words together may fail on some tables; those yield `undated` and a warning, not a guess.
 - The UK-EEA cross-border rate may be defined only in regulator documents, not scheme tables; `role: regulatory_cap` carries it.
 - Rate tables split mid-table lose merged product cells (README); `quoted_rows` can only quote what the chunk holds, and the analyst must read the cited page.
+
+## 9. Addendum 2026-12-02: MCP server
+
+No LLM key was available, so the judge can be the MCP client (Claude Code on a subscription). `mcp_server.py` is a
+stdio MCP server (`mcp` 2.x, `MCPServer`) with two tools: `find_interchange_candidates` (`routing.find_candidates`,
+then `judge.sendable`, returning the candidates with their text) and `check_quotes` (`judge.quote_errors` on a public
+chunk looked up by id with `search.get_chunk`). The server instructions are `judge.SYSTEM_PROMPT` plus the tool workflow,
+so the selection rules have one source. `judge.py` and the HTTP API are unchanged in behavior. Interactive use only:
+the batch evaluation keeps using `judge.py` with an API key. Candidate text reaches Anthropic through the user's
+session; `search` never returns confidential documents and `judge.is_sendable` is the second guard.

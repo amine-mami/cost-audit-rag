@@ -1,0 +1,56 @@
+# Which documents define the interchange rate for each geography class.
+#
+# A class has up to two roles. `rate_table` is the scheme's table; `regulatory_cap` is a regulation that caps
+# or overrides it. Each role is a set of retrieval filters, chosen by one selector:
+#   any                      the same filters for every transaction
+#   visa / mastercard        by the transaction's scheme (null: no source in the corpus)
+#   by_merchant / by_issuer  by country code, or EEA for any EEA country (no entry: no search)
+# Filter fields (routing.plan_searches turns them into search.Filters): schemes, source_ids, doc_types,
+# countries (documents tagged with one of them), family_keys, title_like. In strings, {scheme},
+# {merchant} and {issuer} stand for the transaction's scheme and country codes.
+#
+# A class that is missing here (unknown) has no rule: the answer is `no_rule`.
+
+regions:
+  eea: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]
+  uk: ["GB"]
+
+classes:
+  # Same country: the scheme's domestic table for the merchant country. Sources whose scheme is `multi`
+  # (Fiserv Canada) count for either scheme. Multi-country documents (intra-EEA tables, rulebooks) do not match.
+  domestic:
+    rate_table:
+      any:
+        schemes: ["{scheme}", multi]
+        doc_types: [interchange]
+        countries: ["{merchant}"]
+    regulatory_cap:
+      by_merchant:
+        US: {source_ids: [fed-regulation-ii]}
+        EEA: {source_ids: [eu-ifr]}
+
+  intra_eea:
+    rate_table:
+      visa: {family_keys: ["visa:visa-europe:intra_eea:-"]}
+      mastercard: {family_keys: ["mastercard:mastercard-europe:intra_eea:-"]}
+    regulatory_cap:
+      any: {source_ids: [eu-ifr]}
+
+  # EEA merchant, issuer outside the EEA (the UK counts as outside since Brexit). The PSR's UK-EEA cap concerns
+  # payments to UK merchants with EEA cards, so a UK card at an EEA merchant has no regulatory search.
+  inbound_inter_regional:
+    rate_table:
+      visa: {family_keys: ["visa:visa-europe:inter_eea:-"]}
+      mastercard:
+        family_keys:
+          - "mastercard:mastercard-europe:inbound_interregional:-"
+          - "mastercard:mastercard-europe:undertaking:-"
+
+  # UK merchant, EEA issuer. The corpus holds no Visa or Mastercard table for it; the rate comes from the
+  # PSR's UK-EEA cross-border work.
+  uk_eea:
+    rate_table:
+      visa: null
+      mastercard: null
+    regulatory_cap:
+      any: {source_ids: [uk-psr-cross-border-review, uk-psr-cross-border-cap-consultation]}

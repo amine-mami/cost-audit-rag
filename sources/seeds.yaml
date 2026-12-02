@@ -1,0 +1,357 @@
+# Source inventory: official publications of card interchange, plus the few
+# scheme-fee and acquirer-fee documents that regulators force into the open.
+#
+# One entry per seed. Fields:
+#   id         unique slug; folder name under corpus/raw, corpus/text, corpus/inbox
+#   publisher  who publishes the document
+#   scheme     visa | mastercard | multi
+#   region     label for the area the source covers
+#   countries  ISO 3166-1 alpha-2 codes; [] when a source spans many countries
+#              (each document then gets a country_hint from its link text)
+#   doc_type   interchange | scheme_fee | acquirer_fee | regulation | rulebook | survey
+#   url        seed: an HTML page or a direct document; omit for inbox-only sources
+#   via        live (default) | wayback | manual
+#              wayback: the host blocks automated clients (mastercard.com answers
+#              403 even for robots.txt), so pages and documents on that host are
+#              fetched from their latest Internet Archive snapshot instead.
+#              manual: nothing is fetched; drop files into corpus/inbox/<id>/.
+#   follow     regex; links on the seed page whose absolute URL matches are downloaded
+#   save_page  true: keep the seed HTML page itself (rates published as HTML tables)
+#   title      title for the seed document itself, when its own is unusable ("My Document")
+#   notes      caveats for the reviewer
+#
+# URLs were checked on 2026-11-22. Schemes rename files every release, which is
+# why most entries seed the listing page and use `follow` instead of pinning PDFs.
+
+sources:
+  # ── Europe (EEA, UK, CH) ──────────────────────────────────────────────────
+  - id: visa-europe
+    publisher: Visa Europe
+    scheme: visa
+    region: Europe
+    countries: []
+    doc_type: interchange
+    url: https://www.visa.co.uk/about-visa/visa-in-europe/fees-and-interchange.html
+    follow: '/fees-and-interchange/.*\.pdf$'
+    notes: >-
+      Domestic tables per country, intra-EEA, inter-EEA (non-EEA cards at EEA
+      merchants, incl. UK cards since Brexit) and UK domestic.
+
+  - id: mastercard-europe
+    publisher: Mastercard Europe
+    scheme: mastercard
+    region: Europe
+    countries: []
+    doc_type: interchange
+    url: https://www.mastercard.com/europe/en/business/support/merchant-interchange-rates.html
+    via: wayback
+    follow: '/merchant-interchange-rates/pdfs/.*\.pdf$'
+    notes: >-
+      Intracountry tables, intra-EEA fallback, and the undertaking to the
+      European Commission on inter-regional rates. Also covers non-EU Europe
+      (Turkey, Serbia, Kazakhstan, ...).
+
+  - id: eu-ifr
+    publisher: European Union (EUR-Lex)
+    scheme: multi
+    region: EEA
+    countries: []
+    doc_type: regulation
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32015R0751
+    via: wayback
+    title: Regulation (EU) 2015/751 on interchange fees for card-based payment transactions
+    notes: >-
+      Regulation (EU) 2015/751 (IFR): 0.2% consumer debit, 0.3% consumer credit
+      caps. Commercial cards and three-party schemes are out of scope of the caps.
+      EUR-Lex answers automated clients with an AWS WAF JavaScript challenge
+      (HTTP 202), so the archived copy of the 2015 text as adopted is used.
+
+  - id: uk-psr-cross-border-review
+    publisher: UK Payment Systems Regulator
+    scheme: multi
+    region: UK
+    countries: [GB]
+    doc_type: regulation
+    url: https://www.psr.org.uk/our-work/market-reviews/market-review-into-cross-border-interchange-fees
+    save_page: true
+    notes: UK-EEA cross-border CNP interchange (raised to 1.15%/1.50% after Brexit) and the price-cap work.
+
+  - id: uk-psr-cross-border-cap-consultation
+    publisher: UK Payment Systems Regulator
+    scheme: multi
+    region: UK
+    countries: [GB]
+    doc_type: regulation
+    url: https://www.psr.org.uk/media/ixxjupfx/mr22-28-xbif-price-cap-methodologies-consultation-oct-2025-edit.pdf
+
+  # ── United States ─────────────────────────────────────────────────────────
+  - id: visa-us
+    publisher: Visa USA
+    scheme: visa
+    region: US
+    countries: [US]
+    doc_type: interchange
+    url: https://usa.visa.com/support/small-business/regulations-fees.html
+    follow: 'interchange-reimbursement-fees\.pdf$'
+    notes: Visa USA and Interlink interchange reimbursement fees.
+
+  - id: mastercard-us
+    publisher: Mastercard
+    scheme: mastercard
+    region: US
+    countries: [US]
+    doc_type: interchange
+    url: https://www.mastercard.com/us/en/business/support/merchant-interchange-rates.html
+    via: wayback
+    follow: '/merchant-rates[^/]*\.pdf$'
+
+  - id: fed-regulation-ii
+    publisher: Federal Reserve Board
+    scheme: multi
+    region: US
+    countries: [US]
+    doc_type: regulation
+    url: https://www.federalreserve.gov/paymentsystems/regii-about.htm
+    save_page: true
+    notes: Regulation II (Durbin) cap on regulated debit interchange.
+
+  - id: kcfed-us
+    publisher: Federal Reserve Bank of Kansas City
+    scheme: multi
+    region: US
+    countries: [US]
+    doc_type: survey
+    url: https://www.kansascityfed.org/research/interchange-fees-us/
+    follow: '\.pdf$'
+    notes: Historical US interchange by merchant category; secondary source.
+
+  # ── Cross-country references ──────────────────────────────────────────────
+  - id: kcfed-countries
+    publisher: Federal Reserve Bank of Kansas City
+    scheme: multi
+    region: global
+    countries: []
+    doc_type: survey
+    url: https://www.kansascityfed.org/documents/17941/CreditDebitCardInterchangeFeesVarious_Countries_August2026Update.pdf
+    title: Credit and Debit Card Interchange Fees in Various Countries (August 2026 update)
+    notes: >-
+      Bar charts of interchange in about 40 countries (Europe, US, CA, AU, CN,
+      JP, BR, AR, CL; not CO or PH). Country labels and values are drawn as
+      graphics, so the Markdown holds only titles and notes: read the PDF.
+      Secondary source for sanity checks, not the rate of record.
+
+  - id: kcfed-public-authority
+    publisher: Federal Reserve Bank of Kansas City
+    scheme: multi
+    region: global
+    countries: []
+    doc_type: regulation
+    url: https://www.kansascityfed.org/Interchange%20Fees/documents/17940/PublicAuthorityInvolvementPaymentCardMarkets_VariousCountries_August2026Update.pdf
+    notes: Country-by-country list of interchange caps and regulator actions.
+
+  - id: visa-rules
+    publisher: Visa
+    scheme: visa
+    region: global
+    countries: []
+    doc_type: rulebook
+    url: https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf
+    title: Visa Core Rules and Visa Product and Service Rules
+    notes: Visa Core Rules and Product and Service Rules. Structure and qualification, no fee amounts.
+
+  - id: mastercard-rules
+    publisher: Mastercard
+    scheme: mastercard
+    region: global
+    countries: []
+    doc_type: rulebook
+    url: https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/mastercard-rules.pdf
+    via: wayback
+
+  # ── Canada ────────────────────────────────────────────────────────────────
+  - id: visa-canada
+    publisher: Visa Canada
+    scheme: visa
+    region: CA
+    countries: [CA]
+    doc_type: interchange
+    url: https://www.visa.ca/content/dam/VCOM/regional/na/canada/Support/Documents/visa-canada-interchange-rates.pdf
+    title: Visa Canada Interchange Reimbursement Fees
+
+  - id: mastercard-canada
+    publisher: Mastercard Canada
+    scheme: mastercard
+    region: CA
+    countries: [CA]
+    doc_type: interchange
+    url: https://www.mastercard.com/ca/en/business/support/merchant-interchange-rates.html
+    via: wayback
+    follow: '/interchange[^/]*\.pdf$'
+
+  - id: mastercard-canada-assessment
+    publisher: Mastercard Canada
+    scheme: mastercard
+    region: CA
+    countries: [CA]
+    doc_type: scheme_fee
+    url: https://www.mastercard.com/ca/en/business/support/merchant-interchange-rates.html
+    via: wayback
+    follow: '/network-assessment-fee[^/]*\.pdf$'
+    notes: One of the few scheme fees a network publishes itself.
+
+  - id: fiserv-canada
+    publisher: Fiserv (First Data Canada)
+    scheme: multi
+    region: CA
+    countries: [CA]
+    doc_type: interchange
+    url: https://merchants.fiserv.com/content/dam/firstdata/ca/en/pdf/FD_Canada_InterchangeRates_CurrentRates.pdf
+    title: Fiserv Canada current interchange rates (Visa, Mastercard, Amex, Discover, UnionPay)
+    notes: >-
+      Acquirer-published consolidation of Visa, Mastercard, Amex, Discover and
+      UnionPay rates in Canada. Covers Mastercard when its own PDFs are missing
+      from the Wayback Machine.
+
+  # ── Australia and Asia-Pacific ────────────────────────────────────────────
+  - id: visa-australia
+    publisher: Visa Australia
+    scheme: visa
+    region: AU
+    countries: [AU]
+    doc_type: interchange
+    url: https://www.visa.com.au/about-visa/interchange.html
+    save_page: true
+    notes: >-
+      The domestic rate tables are loaded by JavaScript and are NOT in the saved
+      page; only programme definitions are. Save the rendered page by hand into
+      corpus/inbox/visa-australia/ to capture the rates.
+
+  - id: visa-ap-intra-regional
+    publisher: Visa Australia
+    scheme: visa
+    region: AP
+    countries: [AU]
+    doc_type: interchange
+    url: https://www.visa.com.au/about-visa/ap-intra-regional-interchange.html
+    save_page: true
+    notes: Rates for Asia-Pacific-issued cards at Australian merchants.
+
+  - id: visa-inter-regional-au
+    publisher: Visa Australia
+    scheme: visa
+    region: AP
+    countries: [AU]
+    doc_type: interchange
+    url: https://www.visa.com.au/about-visa/inter-regional-interchange.html
+    save_page: true
+    notes: Rates for cards issued outside Asia-Pacific at Australian merchants.
+
+  - id: mastercard-australia
+    publisher: Mastercard Australia
+    scheme: mastercard
+    region: AU
+    countries: [AU]
+    doc_type: interchange
+    url: https://www.mastercard.com/au/en/business/support/merchant-interchange-rates.html
+    via: wayback
+    follow: '/merchant-interchange-rates/[^/]*\.pdf$|undertaking[^/]*\.pdf$'
+
+  - id: rba-interchange-standards
+    publisher: Reserve Bank of Australia
+    scheme: multi
+    region: AU
+    countries: [AU]
+    doc_type: regulation
+    url: https://www.rba.gov.au/payments-and-infrastructure/review-of-retail-payments-regulation/2026-03/conclusions-paper/appendix-d.html
+    save_page: true
+    notes: Varied interchange standards and transition dates of the 2026 review (lower caps from 1 Oct 2026, foreign cards from 1 Apr 2027).
+
+  # ── Colombia ──────────────────────────────────────────────────────────────
+  - id: visa-colombia
+    publisher: Visa Colombia
+    scheme: visa
+    region: CO
+    countries: [CO]
+    doc_type: interchange
+    url: https://www.visa.com.co/content/dam/VCOM/regional/lac/SPA/Colombia/visa-colombia-support-services/tasas-intercambio-visa.pdf
+
+  - id: credibanco-visa-colombia
+    publisher: Credibanco
+    scheme: visa
+    region: CO
+    countries: [CO]
+    doc_type: interchange
+    url: https://www.credibanco.com/wp-content/uploads/2026/07/tasas-intercambio-visa-Jul-26.pdf
+    notes: Acquirer-published copy of Visa Colombia domestic rates, July 2026 revision.
+
+  - id: visa-colombia-vcss-fees
+    publisher: Visa Colombia Support Services
+    scheme: visa
+    region: CO
+    countries: [CO]
+    doc_type: scheme_fee
+    url: https://www.visa-em.com/content/dam/VCOM/regional/lac/SPA/Colombia/visa-colombia-support-services/tarifas-y-comisiones-vcss.pdf
+    notes: Clearing and settlement fees, published because VCSS is a supervised payment system.
+
+  - id: mastercard-colombia
+    publisher: Mastercard Colombia Administradora
+    scheme: mastercard
+    region: CO
+    countries: [CO]
+    doc_type: interchange
+    url: https://www.mastercard.com/co/es/colombia-administradora.html
+    via: wayback
+    follow: '/otras-publicaciones/.*tarifas-de-intercambio[^/]*\.pdf$'
+    notes: Max/min interchange per merchant category, including airlines (AEROLINEAS).
+
+  - id: mastercard-colombia-processing
+    publisher: Mastercard Colombia Administradora
+    scheme: mastercard
+    region: CO
+    countries: [CO]
+    doc_type: scheme_fee
+    url: https://www.mastercard.com/co/es/colombia-administradora.html
+    via: wayback
+    follow: '/otras-publicaciones/.*tarifas-de-procesamiento[^/]*\.pdf$'
+
+  - id: mastercard-colombia-acquirers
+    publisher: Mastercard Colombia Administradora
+    scheme: mastercard
+    region: CO
+    countries: [CO]
+    doc_type: acquirer_fee
+    url: https://www.mastercard.com/co/es/colombia-administradora.html
+    via: wayback
+    follow: '/otras-publicaciones/.*(comision-|costos-y-requisitos)[^/]*\.pdf$'
+    notes: Merchant commissions reported by acquirers and aggregators under Decree 1692 of 2020.
+
+  - id: redeban-colombia
+    publisher: Redeban
+    scheme: mastercard
+    region: CO
+    countries: [CO]
+    doc_type: acquirer_fee
+    url: https://redeban.com/sites/default/files/2026-07/Informacion-de-tarifas-costos-y-requisitos-de-vinculacion-del-comercio_0726.pdf
+
+  # ── Brazil ────────────────────────────────────────────────────────────────
+  - id: visa-brazil
+    publisher: Visa Brasil
+    scheme: visa
+    region: BR
+    countries: [BR]
+    doc_type: interchange
+    url: https://www.visa.com.br/sobre-a-visa/geral/tarifas-intercambio.html
+    save_page: true
+    notes: Rates are HTML tables on the page.
+
+  # ── Inbox-only (no public source) ─────────────────────────────────────────
+  - id: acquirer-fee-schedules
+    publisher: acquirer (contractual)
+    scheme: multi
+    region: global
+    countries: []
+    doc_type: acquirer_fee
+    via: manual
+    notes: >-
+      Your acquirers' fee schedules and scheme-fee pass-through lists. Scheme
+      fees are not public, so this is the only reliable source for that layer.

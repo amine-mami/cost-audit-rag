@@ -1,0 +1,10 @@
+# Hand corrections of what the crawler could not read. Applied by `uv run python rag.py build`.
+#
+# overrides:
+#   - source_id: mastercard-europe            # required
+#     url: https://www.mastercard.com/...pdf  # required (the publisher's URL, as in the manifest)
+#     sha256: 1a76d78e...                     # optional: only this version of the URL; omit for every version
+#     valid_from: 2026-08-01                  # every table of the document is valid from this date
+#     family_key: mastercard:mastercard-europe:domestic:GB
+#     confidential: true                      # never sent to the LLM
+overrides: []

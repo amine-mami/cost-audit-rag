@@ -1,0 +1,7 @@
+Type,Psp Reference,Global Card Brand,Issuer Country,Booking Date,Gross Currency,Net Currency,Gross Debit (GC),Gross Credit (GC),Interchange (NC),Payment Method Variant,card_funding,card_segment
+Settled,AAA1,visa,FI,2026-01-02 05:59:59,EUR,EUR,,300.00,0.6000,visa_applepay,CREDIT,consumer
+Settled,AAA2,mc,DE,2026-02-03 05:59:59,EUR,EUR,,100.00,1.1500,mcstandardcredit,DEBIT,commercial
+Settled,AAA3,amex,SE,2026-01-02 05:59:59,SEK,SEK,,1716.0,,amex_applepay,CREDIT,
+Settled,AAA4,visa,GB,2026-01-05 05:59:59,GBP,EUR,,80.00,0.1600,visa,CREDIT,consumer
+Refunded,AAA5,visa,FI,2026-01-06 05:59:59,EUR,EUR,25.00,,0.0500,visa,CREDIT,consumer
+Settled,AAA6,visa,,2026-03-01 05:59:59,SEK,SEK,500.00,,1.0000,visa_mobilepay,DEFERRED_DEBIT,

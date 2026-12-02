@@ -1,0 +1,299 @@
+scheme,geography_class,merchant_country,2025-01,2025-02,2025-03,2025-04,2025-05,2025-06,2025-07,2025-08,2025-09,2025-10,2025-11,2025-12,2026-01,2026-02,2026-03,2026-04,2026-05,2026-06,2026-07,2026-08,2026-09,2026-10,2026-11,2026-12
+visa,domestic,AD,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,AD,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,AL,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,AL,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,AT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,AT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,AT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,AU,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated
+visa,inbound_inter_regional,AU,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,AZ,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,AZ,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,BA,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,BA,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,BE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,BE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,BE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,BG,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,BG,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,BG,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,BR,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated
+visa,inbound_inter_regional,BR,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,BY,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,BY,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,CA,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated
+visa,inbound_inter_regional,CA,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,CH,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,CH,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,CO,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated
+visa,inbound_inter_regional,CO,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,CY,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,CY,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,CY,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,CZ,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,CZ,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,CZ,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,DE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,DE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,DE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,DK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,DK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,DK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,EE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,EE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,EE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,ES,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,ES,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,ES,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,FI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,FI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,FI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,FO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,FO,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,FR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,FR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,FR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,GB,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,uk_eea,GB,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated
+visa,inbound_inter_regional,GB,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,GE,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,GE,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,GL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,GL,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,GR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,GR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,GR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,HR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,HR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,HR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,HU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,HU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,HU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,IE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,IE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,IE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,IL,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,IL,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,IS,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,IS,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,IS,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,IT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,IT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,IT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,KG,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,KG,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,KZ,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,KZ,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,LI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,LI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,LI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,LT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,LT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,LT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,LU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,LU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,LU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,LV,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,LV,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,LV,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,MC,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,MC,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,MD,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,MD,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,ME,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,ME,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,MK,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,MK,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,MT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,MT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,MT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,NL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,NL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,NL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,NO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,NO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,NO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,PH,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source
+visa,inbound_inter_regional,PH,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,PL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,PL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,PL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,PT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,PT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,PT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,RO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,RO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,RO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,RS,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,RS,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,SE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,SE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,SE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,SI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,SI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,SI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,SK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,intra_eea,SK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,inbound_inter_regional,SK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+visa,domestic,SM,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,SM,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,TR,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,TR,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,UA,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,UA,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,US,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated
+visa,inbound_inter_regional,US,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,VA,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,VA,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+visa,domestic,XK,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+visa,inbound_inter_regional,XK,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,AD,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,AD,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,AL,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,AL,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,AT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,AT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,AT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,AU,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+mastercard,inbound_inter_regional,AU,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,AZ,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,AZ,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,BA,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,BA,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,BE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,BE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,BE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,BG,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,BG,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,BG,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,BR,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+mastercard,inbound_inter_regional,BR,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,BY,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,BY,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,CA,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated
+mastercard,inbound_inter_regional,CA,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,CH,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,CH,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,CO,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated
+mastercard,inbound_inter_regional,CO,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,CY,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,CY,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,CY,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,CZ,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,CZ,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,CZ,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,DE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,DE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,DE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,DK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,DK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,DK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,EE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,EE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,EE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,ES,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,ES,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,ES,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,FI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,FI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,FI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,FO,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+mastercard,inbound_inter_regional,FO,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,FR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,FR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,FR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,GB,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,uk_eea,GB,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated,undated
+mastercard,inbound_inter_regional,GB,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,GE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,GE,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,GL,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP
+mastercard,inbound_inter_regional,GL,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,GR,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,GR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,GR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,HR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,HR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,HR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,HU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,HU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,HU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,IE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,IE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,IE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,IL,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,IL,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,IS,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,IS,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,IS,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,IT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,IT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,IT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,KG,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,KG,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,KZ,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,KZ,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,LI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,LI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,LI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,LT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,LT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,LT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,LU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,LU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,LU,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,LV,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,LV,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,LV,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,MC,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,MC,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,MD,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,MD,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,ME,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,ME,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,MK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,MK,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,MT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,MT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,MT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,NL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,NL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,NL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,NO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,NO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,NO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,PH,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source,no_public_source
+mastercard,inbound_inter_regional,PH,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,PL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,PL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,PL,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,PT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,PT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,PT,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,RO,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,RO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,RO,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,RS,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,RS,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,SE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,SE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,SE,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,SI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,SI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,SI,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,SK,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,intra_eea,SK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,SK,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,domestic,SM,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,SM,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,TR,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,TR,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,UA,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,UA,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,US,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,US,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,VA,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,VA,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
+mastercard,domestic,XK,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,GAP,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok,ok
+mastercard,inbound_inter_regional,XK,GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule),GAP (rule)
