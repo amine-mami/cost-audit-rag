@@ -3,9 +3,15 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
-from adapters import LabeledTransaction
+from cost_audit.evaluation.adapters import LabeledTransaction
+from cost_audit.evaluation.eval import (
+    GateFilters,
+    gate_filters,
+    gate_query,
+    rate_in_text,
+    run_gate,
+)
 from cost_audit.finder.models import Transaction
-from eval import GateFilters, gate_filters, gate_query, rate_in_text, run_gate
 
 
 def _labeled(row: int, rate: float, **overrides) -> LabeledTransaction:
@@ -60,7 +66,7 @@ def test_run_gate_skips_rows_without_a_charged_rate():
 def test_postgres_search_fn_applies_the_gate_filters(pg):
     from helpers import FakeEmbedder, seed, unit
 
-    from eval import postgres_search_fn
+    from cost_audit.evaluation.eval import postgres_search_fn
 
     seed(pg, "ok", text="Consumer credit | 1.50%", vector=unit(0),
          doc={"source_id": "ok", "scheme": "mastercard", "country_hint": ["GB"]})
@@ -91,7 +97,7 @@ def _fi(row: int, rate: float, **overrides) -> LabeledTransaction:
 def test_report_counts_hits_and_reasons(pg):
     from helpers import FakeEmbedder
 
-    from eval import run_report
+    from cost_audit.evaluation.eval import run_report
 
     _seed_fi(pg)
     labeled = [
@@ -110,7 +116,7 @@ def test_report_counts_hits_and_reasons(pg):
 def test_report_restricts_to_covered_rows(pg):
     from helpers import FakeEmbedder
 
-    from eval import run_report
+    from cost_audit.evaluation.eval import run_report
 
     _seed_fi(pg)
     labeled = [_fi(1, 1.15), _fi(2, 2.00), _fi(3, 1.15, rate_date=date(2025, 6, 1))]
@@ -121,7 +127,7 @@ def test_report_restricts_to_covered_rows(pg):
 def test_report_judged_hits_use_the_quoted_rows_and_count_every_row(pg):
     from helpers import FakeClient, FakeEmbedder
 
-    from eval import run_report
+    from cost_audit.evaluation.eval import run_report
 
     chunk_id = _seed_fi(pg)
     row = "|**Visa Consumer Credit**|Card-Not-Present|1.15%|"
@@ -138,7 +144,7 @@ def test_report_judged_hits_use_the_quoted_rows_and_count_every_row(pg):
 def test_report_format_lists_each_scheme_and_class(pg):
     from helpers import FakeEmbedder
 
-    from eval import run_report
+    from cost_audit.evaluation.eval import run_report
 
     _seed_fi(pg)
     text = run_report([_fi(1, 1.15), _fi(4, 1.15, issuer_country=None)], pg, FakeEmbedder(), None).format()

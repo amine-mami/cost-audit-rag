@@ -1,8 +1,8 @@
 """Evaluation of retrieval against the interchange rate a transaction extract says was charged.
 
-    uv run python eval.py gate --ggh <csv> --out eval/gate_postgres.json
-    uv run python eval.py report --ggh <csv> [--judge]
-    uv run python eval.py report --adyen <csv> --merchant-country FI [--limit N] [--judge]
+    uv run python -m cost_audit.evaluation.eval gate --ggh <csv> --out eval/gate_postgres.json
+    uv run python -m cost_audit.evaluation.eval report --ggh <csv> [--judge]
+    uv run python -m cost_audit.evaluation.eval report --adyen <csv> --merchant-country FI [--limit N] [--judge]
 
 `gate` runs the retrieval layer alone (same scheme, country and document-type filters, all
 versions, top 10, no date selection) over the GGH rows and counts the rows whose top chunks
@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pycountry
 
-from adapters import LabeledTransaction, load_adyen, load_ggh
+from cost_audit.evaluation.adapters import LabeledTransaction, load_adyen, load_ggh
 from cost_audit.finder.models import Transaction
 
 GGH_CSV = Path("data/ggh_output/Cost Modelling Data Extract - GGH Data Solutions - 2026-01-08 to 2026-01-26.csv")
@@ -131,9 +131,9 @@ class Report:
 
 
 def run_report(labeled: list[LabeledTransaction], con, embedder, client) -> Report:
+    from cost_audit.evaluation.coverage import covered
     from cost_audit.finder.judge import judge
     from cost_audit.finder.routing import find_candidates
-    from coverage import covered
 
     cells: dict[tuple[str, str], CellStats] = {}
     for item in labeled:

@@ -5,9 +5,9 @@ from datetime import date, datetime
 
 from helpers import seed, unit
 
+from cost_audit.evaluation.coverage import coverage_matrix, covered, status_on
 from cost_audit.finder.routing import load_rules
 from cost_audit.index.search import Filters
-from coverage import coverage_matrix, covered, status_on
 
 MONTHS = ["2025-12", "2026-01", "2026-02"]
 

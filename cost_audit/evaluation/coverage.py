@@ -1,6 +1,6 @@
 """Which (scheme, geography class, merchant country, month) the corpus can price.
 
-    uv run python coverage.py [--from 2025-01] [--to 2026-12] [--csv docs/coverage.csv]
+    uv run python -m cost_audit.evaluation.coverage [--from 2025-01] [--to 2026-12] [--csv docs/coverage.csv]
 
 A cell is `ok` when a table valid on the first day of the month exists (its own "Valid from" date, else
 the Wayback snapshot date), `undated` when only documents with no usable date exist, `GAP` when nothing

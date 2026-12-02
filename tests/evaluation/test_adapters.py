@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from adapters import load_ggh
+from cost_audit.evaluation.adapters import load_ggh
 from cost_audit.finder.models import Transaction
 
-FIXTURE = Path(__file__).parent / "fixtures" / "ggh_sample.csv"
+FIXTURE = Path(__file__).parents[1] / "fixtures" / "ggh_sample.csv"
 
 
 def test_load_ggh_parses_wrapped_cp1252_rows():
@@ -64,11 +64,11 @@ def test_transaction_rejects_invalid_values(field, value):
         _txn(**{field: value})
 
 
-ADYEN = Path(__file__).parent / "fixtures" / "adyen_sample.csv"
+ADYEN = Path(__file__).parents[1] / "fixtures" / "adyen_sample.csv"
 
 
 def test_load_adyen_skips_other_brands_types_and_currency_mismatches():
-    from adapters import load_adyen
+    from cost_audit.evaluation.adapters import load_adyen
 
     labeled, skipped = load_adyen(ADYEN, "FI")
     assert skipped == {"brand": 1, "currency_mismatch": 1, "type": 1}
@@ -76,7 +76,7 @@ def test_load_adyen_skips_other_brands_types_and_currency_mismatches():
 
 
 def test_load_adyen_maps_fields_and_computes_the_charged_rate():
-    from adapters import load_adyen
+    from cost_audit.evaluation.adapters import load_adyen
 
     first, second, third = (item for item in load_adyen(ADYEN, "FI")[0])
     txn = first.transaction
@@ -92,6 +92,6 @@ def test_load_adyen_maps_fields_and_computes_the_charged_rate():
 
 
 def test_load_adyen_limit_applies_to_usable_rows():
-    from adapters import load_adyen
+    from cost_audit.evaluation.adapters import load_adyen
 
     assert len(load_adyen(ADYEN, "FI", limit=2)[0]) == 2
