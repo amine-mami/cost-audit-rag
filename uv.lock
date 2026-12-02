@@ -342,6 +342,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pymupdf4llm" },
     { name = "pyyaml" },
+    { name = "tqdm" },
     { name = "uvicorn" },
 ]
 
@@ -368,6 +369,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pymupdf4llm", specifier = ">=2.1" },
     { name = "pyyaml", specifier = ">=6.0.4" },
+    { name = "tqdm", specifier = ">=4.70.1" },
     { name = "uvicorn", specifier = ">=0.55.0" },
 ]
 

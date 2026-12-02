@@ -4,6 +4,8 @@
     corpus/runs/<UTC timestamp>.json         outcome of each source in a run
 
     uv run python -m cost_audit.ingest.crawl --history --since 2025-01-01    # add older versions from the Wayback Machine
+
+Every step prints a timestamped line; on a terminal, progress bars follow the sources and the documents of the current one.
 """
 
 from __future__ import annotations
@@ -12,21 +14,34 @@ import argparse
 import json
 import re
 import sys
-import time
-from collections.abc import Callable
+from collections import Counter
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 from urllib.parse import unquote, urlsplit
 
 import yaml
 
 from cost_audit.ingest.corpus import Corpus, Origin, Source, mark_archived
 from cost_audit.ingest.fetch import Fetched, Fetcher, FetchError, discover_links
+from cost_audit.ingest.progress import Progress
 
 INBOX_SUFFIXES = {".pdf", ".html", ".htm"}
 HISTORY_DOC_TYPES = {"interchange", "scheme_fee", "regulation"}  # rulebooks and surveys hold no rates and are huge
 VIA = ("live", "wayback", "manual")
+
+Log = Callable[[str], None]
+Track = Callable[[Sequence[Any], str], Iterable[Any]]  # (items, description) -> items, drawn as a bar while iterated
+
+
+def _no_log(message: str) -> None:
+    pass
+
+
+def _no_track(items: Sequence[Any], description: str) -> Iterable[Any]:
+    return items
 
 
 @dataclass
@@ -49,51 +64,73 @@ class SourceReport:
 
 # ── Normal crawl ─────────────────────────────────────────────────────────────
 
-Store = Callable[[Fetched, Origin], None]
+Store = Callable[[Fetched, Origin], int]  # returns 1 when the document is new to the corpus
 
 
-def crawl_source(source: Source, fetcher: Fetcher, corpus: Corpus, now: str) -> SourceReport:
+def _outcome(new: int) -> str:
+    return "new" if new else "already stored"
+
+
+def _failed(error: FetchError) -> str:
+    return f"failed {error.status} {error.detail}".rstrip()
+
+
+def crawl_source(
+    source: Source, fetcher: Fetcher, corpus: Corpus, now: str, log: Log = _no_log, track: Track = _no_track,
+) -> SourceReport:
     report = SourceReport(source.id)
 
-    def store(fetched: Fetched, origin: Origin) -> None:
+    def store(fetched: Fetched, origin: Origin) -> int:
         report.documents += 1
-        report.new += corpus.store(source, fetched, origin, now)
+        new = corpus.store(source, fetched, origin, now)
+        report.new += new
+        return new
 
     if source.url and source.via != "manual":
         try:
-            _crawl_seed(source, fetcher, store, report)
+            _crawl_seed(source, fetcher, store, report, log, track)
         except FetchError as error:
             report.fail(source.url, error)
-    for path in _inbox_files(corpus.root, source):
-        store(_inbox_document(source, path), Origin("manual", link_text=path.stem))
+            log(f"{source.id}: {_failed(error)}")
+    for path in track(_inbox_files(corpus.root, source), f"{source.id} inbox"):
+        new = store(_inbox_document(source, path), Origin("manual", link_text=path.stem))
+        log(f"{source.id}: {path.name}: {_outcome(new)}")
     report.finish()
     return report
 
 
-def _crawl_seed(source: Source, fetcher: Fetcher, store: Store, report: SourceReport) -> None:
+def _crawl_seed(source: Source, fetcher: Fetcher, store: Store, report: SourceReport, log: Log, track: Track) -> None:
     wayback = source.via == "wayback"
     if not (source.follow or source.save_page):
-        store(fetcher.get(source.url, wayback=wayback).expect("pdf"), Origin(source.via))
+        new = store(fetcher.get(source.url, wayback=wayback).expect("pdf"), Origin(source.via))
+        log(f"{source.id}: {_name(source.url)}: {_outcome(new)}")
         return
     page = fetcher.get_page(source.url, wayback=wayback).expect("html")
     if source.save_page:
-        store(page, Origin(source.via))
+        log(f"{source.id}: listing page: {_outcome(store(page, Origin(source.via)))}")
     if source.follow:
-        _crawl_linked_pdfs(source, page, fetcher, store, report)
+        _crawl_linked_pdfs(source, page, fetcher, store, report, log, track)
 
 
-def _crawl_linked_pdfs(source: Source, page: Fetched, fetcher: Fetcher, store: Store, report: SourceReport) -> None:
-    links = discover_links(page, re.compile(source.follow))
+def _crawl_linked_pdfs(
+    source: Source, page: Fetched, fetcher: Fetcher, store: Store, report: SourceReport, log: Log, track: Track,
+) -> None:
+    links = list(discover_links(page, re.compile(source.follow)).items())
+    log(f"{source.id}: {len(links)} link(s) on the listing page")
     if not links:
         report.failures.append({"url": source.url, "status": "no_links_matched", "detail": source.follow})
+        log(f"{source.id}: failed no_links_matched {source.follow}")
     seed_host = urlsplit(source.url).netloc
-    for url, link_text in links.items():
+    for number, (url, link_text) in enumerate(track(links, source.id), start=1):
+        label = f"{source.id} [{number}/{len(links)}] {_name(url)}"
         archived = source.via == "wayback" and urlsplit(url).netloc == seed_host
         try:
             document = fetcher.get(url, wayback=archived).expect("pdf")
-            store(document, Origin("wayback" if archived else "live", source.url, link_text))
+            new = store(document, Origin("wayback" if archived else "live", source.url, link_text))
+            log(f"{label}: {_outcome(new)}")
         except FetchError as error:
             report.fail(url, error)
+            log(f"{label}: {_failed(error)}")
 
 
 def _inbox_files(root: Path, source: Source) -> list[Path]:
@@ -127,8 +164,8 @@ class _Document:
 class _HistoryCrawl:
     """The shared state of one `crawl_history` run: its steps are one source, one document URL, one version."""
 
-    def __init__(self, corpus: Corpus, fetcher: Fetcher, since: str, now: str, log: Callable[[str], None]) -> None:
-        self.corpus, self.fetcher, self.since, self.now, self.log = corpus, fetcher, since, now, log
+    def __init__(self, corpus: Corpus, fetcher: Fetcher, since: str, now: str, log: Log, track: Track) -> None:
+        self.corpus, self.fetcher, self.since, self.now, self.log, self.track = corpus, fetcher, since, now, log, track
         self.known: dict[str, dict[str, dict]] = {}  # source id -> stored document URL -> record
         for record in corpus.records.values():
             if record["url"].startswith(("http://", "https://")):
@@ -143,8 +180,9 @@ class _HistoryCrawl:
             older = self._older_documents(source, documents, report)
             documents.update(older)
         self.log(f"{source.id}: checking {len(documents)} document URL(s) ({len(older)} only in old listings)")
-        for number, (url, record) in enumerate(documents.items(), start=1):
-            self._document(source, report, url, record, f"{source.id} [{number}/{len(documents)}] {_name(url)}")
+        items = list(documents.items())
+        for number, (url, record) in enumerate(self.track(items, source.id), start=1):
+            self._document(source, report, url, record, f"{source.id} [{number}/{len(items)}] {_name(url)}")
         report.finish()
         return report
 
@@ -163,7 +201,7 @@ class _HistoryCrawl:
             self._fail(report, source.url, error)
             return found
         self.log(f"{source.id}: reading {len(stamps)} captures of the listing page {source.url}")
-        for number, stamp in enumerate(stamps, start=1):
+        for number, stamp in enumerate(self.track(stamps, f"{source.id} captures"), start=1):
             try:
                 page = self.fetcher.get_snapshot(source.url, stamp)
             except FetchError as error:
@@ -220,7 +258,7 @@ class _HistoryCrawl:
 
 def crawl_history(
     corpus: Corpus, sources: list[Source], fetcher: Fetcher, since: str, now: str,
-    on_source: Callable[[SourceReport], None] | None = None, log: Callable[[str], None] | None = None,
+    on_source: Callable[[SourceReport], None] | None = None, log: Log | None = None, track: Track | None = None,
 ) -> list[SourceReport]:
     """Add the versions of every document that the Wayback Machine captured since `since`.
 
@@ -229,8 +267,9 @@ def crawl_history(
     Each distinct version becomes a normal record with its snapshot timestamp, so the table in force on a
     past date can be found. A record that already exists is left exactly as it is.
 
-    `log` receives a line for every step (listing capture, document, version, failure) so a long run can be watched."""
-    crawl = _HistoryCrawl(corpus, fetcher, since, now, log or (lambda message: None))
+    `log` receives a line for every step (listing capture, document, version, failure) so a long run can be watched;
+    `track` wraps the listing captures and the documents of a source so that a bar can follow them."""
+    crawl = _HistoryCrawl(corpus, fetcher, since, now, log or _no_log, track or _no_track)
     reports = []
     for source in sources:
         if source.doc_type not in HISTORY_DOC_TYPES:
@@ -260,10 +299,32 @@ def load_sources(path: Path) -> list[Source]:
     return sources
 
 
-def print_report(report: SourceReport) -> None:
-    print(f"{report.status:8} {report.id:38} docs={report.documents:<3} new={report.new:<3} failures={len(report.failures)}", flush=True)
+def _print(line: str) -> None:
+    print(line, flush=True)
+
+
+def print_report(report: SourceReport, write: Callable[[str], None] = _print) -> None:
+    write(f"{report.status:8} {report.id:38} docs={report.documents:<3} new={report.new:<3} failures={len(report.failures)}")
     for failure in report.failures:
-        print(f"         └ {failure['status']}: {failure['url']} {failure['detail']}", flush=True)
+        write(f"         └ {failure['status']}: {failure['url']} {failure['detail']}")
+
+
+def _duration(seconds: float) -> str:
+    hours, rest = divmod(int(seconds), 3600)
+    minutes, secs = divmod(rest, 60)
+    if hours:
+        return f"{hours}h {minutes:02d}m {secs:02d}s"
+    return f"{minutes}m {secs:02d}s" if minutes else f"{secs}s"
+
+
+def summary_line(reports: list[SourceReport], seconds: float) -> str:
+    counts = Counter(report.status for report in reports)
+    statuses = ", ".join(f"{status} {counts[status]}" for status in ("ok", "empty", "partial", "failed") if counts[status])
+    return (
+        f"done in {_duration(seconds)}: {len(reports)} source(s){f' ({statuses})' if statuses else ''}, "
+        f"{sum(r.documents for r in reports)} document(s), {sum(r.new for r in reports)} new, "
+        f"{sum(len(r.failures) for r in reports)} failure(s)"
+    )
 
 
 def write_run_report(root: Path, reports: list[SourceReport], started: str) -> Path:
@@ -296,24 +357,34 @@ def main() -> int:
 
     started = datetime.now(UTC).replace(microsecond=0).isoformat()
     fetcher, corpus = Fetcher(args.delay), Corpus(args.out)
-    if args.history:
-        began = time.monotonic()
+    progress = Progress()
+    mode = f"history since {args.since}" if args.history else "crawl"
+    progress.log(f"{mode}: {len(sources)} source(s), delay {args.delay} s per host, corpus {args.out}")
 
-        def after_source(report: SourceReport) -> None:
-            print_report(report)
-            corpus.save_manifest()  # a long run keeps what it has found
+    def finish(report: SourceReport) -> None:
+        print_report(report, progress.write)
+        progress.source_done(documents=report.documents, new=report.new, failures=len(report.failures))
 
-        def log(message: str) -> None:
-            print(f"{time.monotonic() - began:7.0f}s {message}", flush=True)
+    reports: list[SourceReport] = []
+    progress.start(sum(1 for s in sources if not args.history or s.doc_type in HISTORY_DOC_TYPES))
+    try:
+        if args.history:
+            def after_source(report: SourceReport) -> None:
+                finish(report)
+                corpus.save_manifest()  # a long run keeps what it has found
 
-        reports = crawl_history(corpus, sources, fetcher, args.since, started, on_source=after_source, log=log)
-    else:
-        reports = []
-        for source in sources:
-            reports.append(crawl_source(source, fetcher, corpus, started))
-            print_report(reports[-1])
-    corpus.save_manifest()
-    run_path = write_run_report(args.out, reports, started)
+            reports = crawl_history(corpus, sources, fetcher, args.since, started, on_source=after_source,
+                                    log=progress.log, track=progress.track)
+        else:
+            for number, source in enumerate(sources, start=1):
+                progress.log(f"[{number}/{len(sources)}] {source.id}: {source.url or 'hand-saved files'}")
+                reports.append(crawl_source(source, fetcher, corpus, started, log=progress.log, track=progress.track))
+                finish(reports[-1])
+        corpus.save_manifest()
+        run_path = write_run_report(args.out, reports, started)
+    finally:
+        progress.close()
+    print(summary_line(reports, progress.elapsed()))
     print(f"\nmanifest: {corpus.manifest_path} ({len(corpus.records)} records); run report: {run_path}")
     return 0 if all(r.status in ("ok", "empty") for r in reports) else 1
 

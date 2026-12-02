@@ -270,3 +270,20 @@ def test_an_unreadable_snapshot_is_reported_leaves_no_file_and_does_not_stop_the
     [report] = crawl_history(corpus, [SOURCE], _fetcher(archive), "2025-01-01", "t")
     assert [f["status"] for f in report.failures] == ["convert_failed"] and report.new == 1
     assert all(path.read_bytes() != broken for path in (tmp_path / "corpus" / "raw").rglob("*") if path.is_file())
+
+
+def test_history_tracks_the_listing_captures_and_the_documents(tmp_path):
+    archive = Archive(
+        {SEED: ["20250201000000", "20260301000000"], OLD_URL: ["20250205000000"], URL: ["20260301000000"]},
+        {("20250201000000", SEED): _listing((OLD_URL, "Finland April 2024")),
+         ("20260301000000", SEED): _listing((URL, "Finland fees")),
+         ("20250205000000", OLD_URL): V1, ("20260301000000", URL): V2},
+    )
+    tracked: list[tuple[str, int]] = []
+
+    def track(items, description):
+        tracked.append((description, len(items)))
+        return items
+
+    crawl_history(_corpus(tmp_path), [SOURCE], _fetcher(archive), "2025-01-01", "t", track=track)
+    assert tracked == [("visa-x captures", 2), ("visa-x", 2)]

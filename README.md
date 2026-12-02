@@ -30,6 +30,9 @@ from seeds and link labels is refreshed on every run. The exit code is 1 when
 any source failed or was partial; `corpus/runs/<timestamp>.json` lists every
 failure with its reason.
 
+A crawl, and a `--history` run (below), print a timestamped line for every step and a summary at the end. On a terminal
+they also draw progress bars (the sources, and the documents of the current source); piped or redirected output gets only the lines.
+
 ## Index and search
 
 ```sh
@@ -156,7 +159,8 @@ uv run python -m cost_audit.evaluation.eval report --adyen ~/cost-audit/data/ay_
 
 - A full history run takes hours. It prints a timestamped line for every step (listing capture, document,
   version, failure) and saves the manifest after each source, so start with one source and watch it:
-  `uv run python -m cost_audit.ingest.crawl --history --since 2025-01-01 --only visa-europe | tee history.log`.
+  `uv run python -m cost_audit.ingest.crawl --history --since 2025-01-01 --only visa-europe | tee history.log`
+  (piped, it prints plain lines; on a terminal it also draws progress bars).
   Rulebooks and surveys are skipped: they hold no rates and are very large.
 - History capture reads the Internet Archive's list of captures of each stored document URL, and of each earlier
   capture of a source's listing page (publishers rename a file per release, so the older files are found through the

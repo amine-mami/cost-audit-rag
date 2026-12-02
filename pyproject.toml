@@ -18,6 +18,7 @@ dependencies = [
     "pydantic>=2.14.4",
     "pymupdf4llm>=2.1",
     "pyyaml>=6.0.4",
+    "tqdm>=4.70.1",
     "uvicorn>=0.55.0",
 ]
 

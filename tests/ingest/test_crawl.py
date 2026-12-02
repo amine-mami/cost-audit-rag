@@ -6,7 +6,12 @@ from helpers import pdf_bytes
 
 from cost_audit.ingest.convert import card_type_hint, country_hint, effective_date_hint
 from cost_audit.ingest.corpus import Corpus, Source
-from cost_audit.ingest.crawl import crawl_source, load_sources
+from cost_audit.ingest.crawl import (
+    SourceReport,
+    crawl_source,
+    load_sources,
+    summary_line,
+)
 from cost_audit.ingest.fetch import Fetcher
 
 HOST = "https://www.visa.example"
@@ -171,3 +176,54 @@ def test_country_hints_read_the_link_text_first_and_ignore_short_aliases_in_file
 def test_card_type_hints_come_from_the_link_text_and_file_name():
     assert card_type_hint("Consumer debit and credit", "x.pdf") == ["credit", "debit"]
     assert card_type_hint("fees", "corporate-prepaid.pdf") == ["prepaid", "commercial"]
+
+
+def test_every_document_of_a_followed_listing_is_logged_and_tracked(tmp_path):
+    site = Site({"/fees.html": _html(), "/fees/finland.pdf": _pdf("finland"),
+                 "/fees/sweden.pdf": _html("<html><body>moved</body></html>")})
+    messages: list[str] = []
+    tracked: list[tuple[str, int]] = []
+
+    def track(items, description):
+        tracked.append((description, len(items)))
+        return items
+
+    source = Source(**{**SEED, "url": LISTING, "follow": r"\.pdf$"})
+    crawl_source(source, _fetcher(site), Corpus(tmp_path / "corpus"), NOW, log=messages.append, track=track)
+    assert [t for t in tracked if t[1]] == [("visa-x", 2)]
+    assert "visa-x: 2 link(s) on the listing page" in messages
+    assert "visa-x [1/2] finland.pdf: new" in messages
+    assert any(m.startswith("visa-x [2/2] sweden.pdf: failed unexpected_content") for m in messages)
+
+
+def test_a_document_already_in_the_corpus_is_logged_as_already_stored(tmp_path):
+    site = Site({"/fees/finland.pdf": _pdf()})
+    source, corpus = Source(**{**SEED, "url": FI}), Corpus(tmp_path / "corpus")
+    first: list[str] = []
+    second: list[str] = []
+    crawl_source(source, _fetcher(site), corpus, NOW, log=first.append)
+    crawl_source(source, _fetcher(site), corpus, NOW, log=second.append)
+    assert "visa-x: finland.pdf: new" in first
+    assert "visa-x: finland.pdf: already stored" in second
+
+
+def test_a_failed_seed_and_a_hand_saved_file_are_logged(tmp_path):
+    messages: list[str] = []
+    corpus = Corpus(tmp_path / "corpus")
+    crawl_source(Source(**{**SEED, "url": FI}), _fetcher(Site({})), corpus, NOW, log=messages.append)
+    assert any(m.startswith("visa-x: failed http_404") for m in messages)
+    inbox = tmp_path / "corpus" / "inbox" / "visa-x"
+    inbox.mkdir(parents=True)
+    (inbox / "Finland table.pdf").write_bytes(pdf_bytes("Valid From: 01-Apr-24 table"))
+    messages.clear()
+    crawl_source(Source(**{**SEED, "via": "manual"}), _fetcher(Site({})), corpus, NOW, log=messages.append)
+    assert "visa-x: Finland table.pdf: new" in messages
+
+
+def test_the_summary_counts_sources_documents_and_failures():
+    failure = {"url": "u", "status": "http_404", "detail": ""}
+    reports = [SourceReport("a", documents=3, new=3), SourceReport("b", "partial", 2, 0, [failure]),
+               SourceReport("c", "failed", 0, 0, [failure, failure])]
+    assert summary_line(reports, 3725) == (
+        "done in 1h 02m 05s: 3 source(s) (ok 1, partial 1, failed 1), 5 document(s), 3 new, 3 failure(s)")
+    assert summary_line([], 42) == "done in 42s: 0 source(s), 0 document(s), 0 new, 0 failure(s)"
