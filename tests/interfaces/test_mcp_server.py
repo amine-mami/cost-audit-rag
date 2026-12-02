@@ -11,7 +11,7 @@ from cost_audit.finder.models import Transaction
 from cost_audit.finder.routing import Candidate, CandidateResult, GeographyClass
 from cost_audit.index import store
 from cost_audit.index.versions import Selected
-from mcp_server import candidates_for, check_quotes, create_server
+from cost_audit.interfaces.mcp_server import candidates_for, check_quotes, create_server
 
 ROW = "|**Visa Consumer Credit**|Card-Not-Present|1.15%|"
 TEXT = f"| Product | Channel | Fee |\n|---|---|---|\n{ROW}\n|**Visa Consumer Debit**|Card-Not-Present|0.55%|\n"
@@ -57,7 +57,7 @@ def test_a_confidential_chunk_is_never_returned(pg):
 def test_a_non_public_candidate_is_dropped_even_if_routing_returned_it(pg, monkeypatch):
     private = Candidate("rate_table", Selected(hit(confidential=True), None, "undated"))
     found = CandidateResult(GeographyClass.DOMESTIC, [], [private], None, [])
-    monkeypatch.setattr("mcp_server.find_candidates", lambda *args, **kwargs: found)
+    monkeypatch.setattr("cost_audit.interfaces.mcp_server.find_candidates", lambda *args, **kwargs: found)
     result = _candidates(pg)
     assert result["candidates"] == [] and result["reason"] == "no_candidates"
 

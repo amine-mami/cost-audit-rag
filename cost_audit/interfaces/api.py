@@ -1,4 +1,4 @@
-"""HTTP API: `uv run python api.py` serves on 127.0.0.1:8000 (override with $PORT).
+"""HTTP API: `uv run python -m cost_audit.interfaces.api` serves on 127.0.0.1:8000 (override with $PORT).
 
     POST /v1/interchange/sources   one transaction in, cited interchange sections out
     GET  /healthz                  200 when the database answers, else 503
@@ -69,7 +69,7 @@ def main() -> None:
     meta = store.get_meta(con)
     con.close()
     if "model" not in meta:
-        raise SystemExit("the index is empty: run `uv run python rag.py build` first")
+        raise SystemExit("the index is empty: run `uv run python -m cost_audit.index.rag build` first")
     app = create_app(connect=store.connect, embedder=Embedder(meta["model"]), client=client)
     uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("PORT", "8000")))
 

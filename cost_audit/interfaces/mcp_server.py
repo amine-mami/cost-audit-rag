@@ -1,6 +1,6 @@
 """MCP server: lets an MCP client (Claude Code) be the judge, so no LLM key is needed here.
 
-    claude mcp add --transport stdio interchange -- uv run --directory <repo> python mcp_server.py
+    claude mcp add --transport stdio interchange -- uv run --directory <repo> python -m cost_audit.interfaces.mcp_server
 
 Two tools. `find_interchange_candidates` routes one transaction and returns the candidate sections with
 their text, exactly the public candidates `judge.py` would send to a model. `check_quotes` runs the same
@@ -98,7 +98,7 @@ def main() -> None:
     meta = store.get_meta(con)
     con.close()
     if "model" not in meta:
-        raise SystemExit("the index is empty: run `uv run python rag.py build` first")
+        raise SystemExit("the index is empty: run `uv run python -m cost_audit.index.rag build` first")
     create_server(connect=store.connect, embedder=Embedder(meta["model"])).run()
 
 
