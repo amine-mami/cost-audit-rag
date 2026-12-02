@@ -1,4 +1,4 @@
-# Hand corrections of what the crawler could not read. Applied by `uv run python rag.py build`.
+# Hand corrections of what the crawler could not read. Applied by `uv run python -m cost_audit.index.rag build`.
 #
 # overrides:
 #   - source_id: mastercard-europe            # required
