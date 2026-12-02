@@ -18,8 +18,8 @@ not from retrieved text.
 ## Collect
 
 ```sh
-uv run python crawl.py                            # every source in sources/seeds.yaml
-uv run python crawl.py --only visa-europe eu-ifr  # selected sources
+uv run python -m cost_audit.ingest.crawl                            # every source in sources/seeds.yaml
+uv run python -m cost_audit.ingest.crawl --only visa-europe eu-ifr  # selected sources
 ```
 
 A full run takes about 20 minutes, mostly spent waiting between Wayback
@@ -34,9 +34,9 @@ failure with its reason.
 
 ```sh
 docker compose up -d db                           # Postgres + pgvector on 127.0.0.1:54329
-uv run python rag.py build
-uv run python rag.py search "Visa consumer credit card not present interchange" --country FI
-uv run python rag.py search "tasas de intercambio aerolíneas" --country CO -k 5 --json
+uv run python -m cost_audit.index.rag build
+uv run python -m cost_audit.index.rag search "Visa consumer credit card not present interchange" --country FI
+uv run python -m cost_audit.index.rag search "tasas de intercambio aerolíneas" --country CO -k 5 --json
 ```
 
 The index lives in Postgres (`documents`, `chunks`; schema in `store.py`). `DATABASE_URL` overrides the default
@@ -82,7 +82,7 @@ another "Valid From: 01-Nov-26".
   and the API says so in `warnings`.
 - `family_key` ties a table to its earlier versions even when the publisher renames the file.
 - `corpus/version_overrides.yaml` corrects a document by hand (`source_id`, `url`, optionally `sha256` to target one
-  version, then `valid_from`, `family_key` or `confidential`); it applies on the next `rag.py build`.
+  version, then `valid_from`, `family_key` or `confidential`); it applies on the next `python -m cost_audit.index.rag build`.
 - The manifest's `effective_date_hint` is a guess for reviewers and is never used to pick a version.
 
 ## Source finder API
@@ -95,7 +95,7 @@ computes a fee: the reader computes the intended fee from the cited section.
 export ANTHROPIC_API_KEY=...  LLM_MODEL=<model id>
 # optional: LLM_MAX_TOKENS (default 1500; a reasoning model needs several thousand)
 # optional: ANTHROPIC_BASE_URL for an Anthropic-compatible endpoint (OpenRouter: https://openrouter.ai/api)
-uv run python api.py                               # 127.0.0.1:8000, $PORT overrides
+uv run python -m cost_audit.interfaces.api                               # 127.0.0.1:8000, $PORT overrides
 curl -s localhost:8000/v1/interchange/sources -H 'content-type: application/json' -d '{
   "transaction_id": "T1", "rate_date": "2026-05-01", "amount": "100.00", "currency": "EUR",
   "scheme": "visa", "segment": "consumer", "funding": "credit", "merchant_country": "FI",
@@ -133,30 +133,30 @@ needs no API key and computes no fee. It has two tools:
   client must fix its quotes until `ok` is true.
 
 ```sh
-docker compose up -d db                 # the index must be built: uv run python rag.py build
-claude mcp add --transport stdio interchange -- uv run --directory "$PWD" python mcp_server.py
+docker compose up -d db                 # the index must be built: uv run python -m cost_audit.index.rag build
+claude mcp add --transport stdio interchange -- uv run --directory "$PWD" python -m cost_audit.interfaces.mcp_server
 claude                                   # then: /mcp shows "interchange"; paste a transaction and ask for its source
 ```
 
 Add `--scope user` to make it available in every project. The server's instructions carry the judge's
 rules, so the transaction is all you need to give Claude. It is interactive: the batch evaluation
-(`eval.py report --judge`) still needs the HTTP API and an API key. Candidate text goes to Anthropic through
+(`python -m cost_audit.evaluation.eval report --judge`) still needs the HTTP API and an API key. Candidate text goes to Anthropic through
 your session; confidential documents and acquirer fee schedules are never returned.
 
 ## Coverage, history and evaluation
 
 ```sh
-uv run python crawl.py --history --since 2025-01-01   # add the Wayback versions of every stored document
-uv run python rag.py build
-uv run python coverage.py --csv docs/coverage.csv      # per scheme, class, merchant country and month
-uv run python eval.py gate                             # retrieval-only hit rate on the GGH sample
-uv run python eval.py report --ggh "data/ggh_output/<file>.csv" [--judge]
-uv run python eval.py report --adyen ~/cost-audit/data/ay_with_card_details_clean.csv --merchant-country FI --limit 2000
+uv run python -m cost_audit.ingest.crawl --history --since 2025-01-01     # add the Wayback versions of every stored document
+uv run python -m cost_audit.index.rag build
+uv run python -m cost_audit.evaluation.coverage --csv docs/coverage.csv   # per scheme, class, merchant country and month
+uv run python -m cost_audit.evaluation.eval gate                          # retrieval-only hit rate on the GGH sample
+uv run python -m cost_audit.evaluation.eval report --ggh "data/ggh_output/<file>.csv" [--judge]
+uv run python -m cost_audit.evaluation.eval report --adyen ~/cost-audit/data/ay_with_card_details_clean.csv --merchant-country FI --limit 2000
 ```
 
 - A full history run takes hours. It prints a timestamped line for every step (listing capture, document,
   version, failure) and saves the manifest after each source, so start with one source and watch it:
-  `uv run python crawl.py --history --since 2025-01-01 --only visa-europe | tee history.log`.
+  `uv run python -m cost_audit.ingest.crawl --history --since 2025-01-01 --only visa-europe | tee history.log`.
   Rulebooks and surveys are skipped: they hold no rates and are very large.
 - History capture reads the Internet Archive's list of captures of each stored document URL, and of each earlier
   capture of a source's listing page (publishers rename a file per release, so the older files are found through the
@@ -174,16 +174,22 @@ uv run python eval.py report --adyen ~/cost-audit/data/ay_with_card_details_clea
 
 ```
 sources/seeds.yaml                      source inventory (edit this to add markets)
-crawl.py                                collector (and --history)
-fetch.py, convert.py, corpus.py         polite HTTP + Wayback; PDF/HTML to Markdown and hints; the on-disk corpus
-rag.py, chunking.py                     index builder, embeddings, search CLI; chunking and the text each chunk is indexed as
-store.py, search.py                     Postgres schema and writes; hybrid search
-versions.py                             validity dates, family keys, tables in force
-routing.py, routing_rules.yaml          geography classes and the documents that define each
-judge.py                                LLM selection of sections, with verbatim-quote checks
-pipeline.py, api.py, models.py          the source finder and its HTTP API
-mcp_server.py                           the same retrieval as an MCP server (Claude Code is the judge)
-adapters.py, eval.py, coverage.py       transaction extracts, evaluation, coverage matrix
+cost_audit/ingest/                      collect publications into the corpus
+  crawl.py                              collector (and --history)
+  fetch.py, convert.py, corpus.py       polite HTTP + Wayback; PDF/HTML to Markdown and hints; the on-disk corpus
+cost_audit/index/                       chunk, embed, store and search
+  rag.py, chunking.py                   index builder, embeddings, search CLI; chunking and the text each chunk is indexed as
+  store.py, search.py                   Postgres schema and writes; hybrid search
+  versions.py                           validity dates, family keys, tables in force
+cost_audit/finder/                      one transaction in, cited sections out
+  routing.py, routing_rules.yaml        geography classes and the documents that define each
+  judge.py                              LLM selection of sections, with verbatim-quote checks
+  pipeline.py, models.py                the source finder
+cost_audit/interfaces/                  the source finder over HTTP and MCP
+  api.py                                the HTTP API
+  mcp_server.py                         the same retrieval as an MCP server (Claude Code is the judge)
+cost_audit/evaluation/                  checking retrieval against real transactions
+  adapters.py, eval.py, coverage.py     transaction extracts, evaluation, coverage matrix
 docker-compose.yml                      Postgres + pgvector (127.0.0.1:54329)
 corpus/raw/<source>/<hash12>-<name>     original bytes
 corpus/text/<source>/<hash12>-<name>.md Markdown; PDFs carry <!-- page N --> markers for citations
@@ -191,7 +197,7 @@ corpus/inbox/<source>/                  files you save by hand (PDF or HTML); in
 corpus/manifest.jsonl                   one record per (source, url, sha256)
 corpus/version_overrides.yaml           hand corrections of validity dates, family keys, confidentiality
 corpus/runs/<timestamp>.json            per-source outcome of each run
-tests/                                  pytest (needs `docker compose up -d db`)
+tests/                                  pytest, one folder per package (needs `docker compose up -d db`)
 ```
 
 Manifest fields worth knowing:

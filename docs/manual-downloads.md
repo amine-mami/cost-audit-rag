@@ -1,7 +1,7 @@
 # Interchange files to get by hand
 
-Written 2026-12-01 from `docs/coverage.csv` (`uv run python coverage.py --csv docs/coverage.csv`), after
-`crawl.py --history --since 2025-01-01` was run for **visa-europe** (+63 versions) and **mastercard-europe**
+Written 2026-12-01 from `docs/coverage.csv` (`uv run python -m cost_audit.evaluation.coverage --csv docs/coverage.csv`), after
+`python -m cost_audit.ingest.crawl --history --since 2025-01-01` was run for **visa-europe** (+63 versions) and **mastercard-europe**
 (+25 versions) only, and after the four files in `corpus/inbox/` were ingested. Regenerate the matrix after
 every crawl.
 
@@ -13,9 +13,9 @@ bytes (`version_basis: document_snapshot`), so `ok` means "a copy existed by the
 To add a file: save it in `corpus/inbox/<source id>/`, then
 
 ```sh
-uv run python crawl.py --only <source id>
-uv run python rag.py build
-uv run python coverage.py --csv docs/coverage.csv
+uv run python -m cost_audit.ingest.crawl --only <source id>
+uv run python -m cost_audit.index.rag build
+uv run python -m cost_audit.evaluation.coverage --csv docs/coverage.csv
 ```
 
 If the file's own "Valid from" date is missing or wrong, add an entry to `corpus/version_overrides.yaml`.
@@ -67,7 +67,7 @@ Only `visa-europe` and `mastercard-europe` were run with `--history`. Every othe
 holds one version (or the one you saved by hand). Run them one at a time and watch the log:
 
 ```sh
-uv run python crawl.py --history --since 2025-01-01 --only visa-us | tee history.log
+uv run python -m cost_audit.ingest.crawl --history --since 2025-01-01 --only visa-us | tee history.log
 ```
 
 Sources worth running next, in order of how many transactions they price: `mastercard-us`, `visa-us`,
