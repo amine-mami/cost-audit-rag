@@ -6,9 +6,9 @@ import hashlib
 import httpx
 from helpers import pdf_bytes
 
-from corpus import Corpus, Origin, Source
-from crawl import crawl_history
-from fetch import Fetched, Fetcher
+from cost_audit.ingest.corpus import Corpus, Origin, Source
+from cost_audit.ingest.crawl import crawl_history
+from cost_audit.ingest.fetch import Fetched, Fetcher
 
 URL = "https://www.visa.example/fees/fi.pdf"
 SEED = "https://www.visa.example/fees.html"

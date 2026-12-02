@@ -19,14 +19,14 @@ from urllib.parse import unquote, urlsplit
 
 import yaml
 
-from convert import (
+from cost_audit.ingest.convert import (
     card_type_hint,
     country_hint,
     effective_date_hint,
     html_to_markdown,
     pdf_to_markdown,
 )
-from fetch import Fetched, FetchError
+from cost_audit.ingest.fetch import Fetched, FetchError
 
 MANIFEST_FIELDS = (
     "doc_id", "source_id", "publisher", "scheme", "region", "doc_type", "title", "document_title",

@@ -3,7 +3,7 @@
     corpus/inbox/<source>/                   files saved by hand; ingested on every run
     corpus/runs/<UTC timestamp>.json         outcome of each source in a run
 
-    uv run python crawl.py --history --since 2025-01-01    # add older versions from the Wayback Machine
+    uv run python -m cost_audit.ingest.crawl --history --since 2025-01-01    # add older versions from the Wayback Machine
 """
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ from urllib.parse import unquote, urlsplit
 
 import yaml
 
-from corpus import Corpus, Origin, Source, mark_archived
-from fetch import Fetched, Fetcher, FetchError, discover_links
+from cost_audit.ingest.corpus import Corpus, Origin, Source, mark_archived
+from cost_audit.ingest.fetch import Fetched, Fetcher, FetchError, discover_links
 
 INBOX_SUFFIXES = {".pdf", ".html", ".htm"}
 HISTORY_DOC_TYPES = {"interchange", "scheme_fee", "regulation"}  # rulebooks and surveys hold no rates and are huge

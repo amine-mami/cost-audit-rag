@@ -4,10 +4,10 @@ import httpx
 import pytest
 from helpers import pdf_bytes
 
-from convert import card_type_hint, country_hint, effective_date_hint
-from corpus import Corpus, Source
-from crawl import crawl_source, load_sources
-from fetch import Fetcher
+from cost_audit.ingest.convert import card_type_hint, country_hint, effective_date_hint
+from cost_audit.ingest.corpus import Corpus, Source
+from cost_audit.ingest.crawl import crawl_source, load_sources
+from cost_audit.ingest.fetch import Fetcher
 
 HOST = "https://www.visa.example"
 LISTING = f"{HOST}/fees.html"
