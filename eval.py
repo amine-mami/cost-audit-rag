@@ -27,7 +27,7 @@ from pathlib import Path
 import pycountry
 
 from adapters import LabeledTransaction, load_adyen, load_ggh
-from models import Transaction
+from cost_audit.finder.models import Transaction
 
 GGH_CSV = Path("data/ggh_output/Cost Modelling Data Extract - GGH Data Solutions - 2026-01-08 to 2026-01-26.csv")
 
@@ -131,9 +131,9 @@ class Report:
 
 
 def run_report(labeled: list[LabeledTransaction], con, embedder, client) -> Report:
+    from cost_audit.finder.judge import judge
+    from cost_audit.finder.routing import find_candidates
     from coverage import covered
-    from judge import judge
-    from routing import find_candidates
 
     cells: dict[tuple[str, str], CellStats] = {}
     for item in labeled:
@@ -204,7 +204,7 @@ def main() -> int:
         labeled = load_ggh(args.ggh)[: args.limit]
     client = None
     if args.judge:
-        from judge import AnthropicClient
+        from cost_audit.finder.judge import AnthropicClient
 
         client = AnthropicClient()
     print(f"{len(labeled)} transactions" + (f"; skipped {skipped}" if skipped else "") + "\n")

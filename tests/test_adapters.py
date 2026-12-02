@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from adapters import load_ggh
-from models import Transaction
+from cost_audit.finder.models import Transaction
 
 FIXTURE = Path(__file__).parent / "fixtures" / "ggh_sample.csv"
 

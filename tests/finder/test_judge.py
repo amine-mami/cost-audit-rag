@@ -9,8 +9,7 @@ import httpx
 import pytest
 from helpers import FakeClient, hit
 
-from cost_audit.index.versions import Selected
-from judge import (
+from cost_audit.finder.judge import (
     AnthropicClient,
     JudgedSection,
     LLMUnavailable,
@@ -19,8 +18,9 @@ from judge import (
     sendable,
     verify,
 )
-from models import Transaction
-from routing import Candidate, GeographyClass
+from cost_audit.finder.models import Transaction
+from cost_audit.finder.routing import Candidate, GeographyClass
+from cost_audit.index.versions import Selected
 
 TABLE_ROW = "|**Visa Consumer Credit**<sup>**4**</sup>**&**|Card-Not-Present|1.50%|"
 

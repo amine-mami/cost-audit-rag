@@ -4,8 +4,8 @@ from datetime import date
 from decimal import Decimal
 
 from adapters import LabeledTransaction
+from cost_audit.finder.models import Transaction
 from eval import GateFilters, gate_filters, gate_query, rate_in_text, run_gate
-from models import Transaction
 
 
 def _labeled(row: int, rate: float, **overrides) -> LabeledTransaction:

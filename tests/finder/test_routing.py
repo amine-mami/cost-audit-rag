@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 from helpers import FakeEmbedder, seed, unit
 
-from models import Transaction
-from routing import (
+from cost_audit.finder.models import Transaction
+from cost_audit.finder.routing import (
     GeographyClass,
     classify,
     find_candidates,

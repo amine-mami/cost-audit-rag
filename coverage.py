@@ -18,9 +18,15 @@ from pathlib import Path
 
 import psycopg
 
+from cost_audit.finder.models import Transaction
+from cost_audit.finder.routing import (
+    GeographyClass,
+    Rules,
+    classify,
+    load_rules,
+    plan_searches,
+)
 from cost_audit.index.search import Filters, where_clause
-from models import Transaction
-from routing import GeographyClass, Rules, classify, load_rules, plan_searches
 
 SCHEMES = ("visa", "mastercard")
 BASE_COUNTRIES = ("GB", "CH", "US")  # plus the EEA

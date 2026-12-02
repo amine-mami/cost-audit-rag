@@ -5,9 +5,9 @@ from datetime import date
 import pytest
 from helpers import FakeClient, FakeEmbedder, seed, unit
 
-from judge import LLMUnavailable
-from models import Transaction
-from pipeline import sources_for
+from cost_audit.finder.judge import LLMUnavailable
+from cost_audit.finder.models import Transaction
+from cost_audit.finder.pipeline import sources_for
 
 ROW = "|**Visa Consumer Credit**|Card-Not-Present|1.15%|"
 

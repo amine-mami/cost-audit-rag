@@ -16,9 +16,9 @@ from typing import Literal
 import pycountry
 import yaml
 
+from cost_audit.finder.models import Transaction
 from cost_audit.index import search
 from cost_audit.index.versions import Selected, select_in_force
-from models import Transaction
 
 RULES_PATH = Path(__file__).with_name("routing_rules.yaml")
 LIMITS = {"rate_table": 7, "regulatory_cap": 3}

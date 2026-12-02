@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
-from judge import LLMClient, judge
-from models import Section, SourcesResponse, Transaction
-from routing import Plan, Rules, find_candidates
+from cost_audit.finder.judge import LLMClient, judge
+from cost_audit.finder.models import Section, SourcesResponse, Transaction
+from cost_audit.finder.routing import Plan, Rules, find_candidates
 
 
 def _filters(plans: list[Plan]) -> list[dict]:

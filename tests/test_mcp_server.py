@@ -7,11 +7,11 @@ import pytest
 from helpers import FakeEmbedder, hit, seed, unit
 from mcp.server.mcpserver.exceptions import ToolError
 
+from cost_audit.finder.models import Transaction
+from cost_audit.finder.routing import Candidate, CandidateResult, GeographyClass
 from cost_audit.index import store
 from cost_audit.index.versions import Selected
 from mcp_server import candidates_for, check_quotes, create_server
-from models import Transaction
-from routing import Candidate, CandidateResult, GeographyClass
 
 ROW = "|**Visa Consumer Credit**|Card-Not-Present|1.15%|"
 TEXT = f"| Product | Channel | Fee |\n|---|---|---|\n{ROW}\n|**Visa Consumer Debit**|Card-Not-Present|0.55%|\n"

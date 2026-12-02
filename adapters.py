@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pycountry
 
-from models import Transaction
+from cost_audit.finder.models import Transaction
 
 
 @dataclass(frozen=True)
