@@ -6,7 +6,7 @@ from datetime import date, datetime
 import pytest
 from helpers import FakeEmbedder
 
-import rag
+from cost_audit.index import rag
 
 MODEL = "intfloat/multilingual-e5-base"
 BODY = "---\ndoc_id: x\n---\n\n<!-- page 1 -->\n\n# {title}\n\n| Product | Fee |\n|---|---|\n| Credit | 0.30% |\n\nSome prose about {title}.\n"

@@ -18,9 +18,9 @@ from pathlib import Path
 
 import psycopg
 
+from cost_audit.index.search import Filters, where_clause
 from models import Transaction
 from routing import GeographyClass, Rules, classify, load_rules, plan_searches
-from search import Filters, where_clause
 
 SCHEMES = ("visa", "mastercard")
 BASE_COUNTRIES = ("GB", "CH", "US")  # plus the EEA
@@ -121,7 +121,7 @@ def main() -> int:
     parser.add_argument("--dsn", help="Postgres URL; default $DATABASE_URL, else the local compose service")
     args = parser.parse_args()
 
-    import store
+    from cost_audit.index import store
 
     months = _months(args.first, args.last)
     rows = coverage_matrix(store.connect(args.dsn), load_rules(), months)

@@ -5,7 +5,7 @@ from datetime import date, datetime
 import pytest
 from helpers import hit
 
-from versions import (
+from cost_audit.index.versions import (
     Override,
     assign_valid_from,
     extract_valid_from,
@@ -183,12 +183,12 @@ def test_load_overrides_without_a_file_is_empty(tmp_path):
 
 # ── real Mastercard documents ───────────────────────────────────────────────
 
-FIXTURES = __import__("pathlib").Path(__file__).parent / "fixtures"
+FIXTURES = __import__("pathlib").Path(__file__).parents[1] / "fixtures"
 
 
 def _dated_chunks(name: str) -> list[tuple[int | None, date | None]]:
     """(first page, valid_from) of every chunk of a real document, through the real chunker."""
-    from chunking import chunk_markdown
+    from cost_audit.index.chunking import chunk_markdown
 
     chunks = chunk_markdown((FIXTURES / name).read_text())
     return list(zip((c.page_start for c in chunks), assign_valid_from([c.text for c in chunks]), strict=True))

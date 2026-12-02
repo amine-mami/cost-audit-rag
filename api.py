@@ -14,7 +14,7 @@ import psycopg
 from fastapi import FastAPI, HTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-import store
+from cost_audit.index import store
 from judge import AnthropicClient, LLMClient, LLMUnavailable
 from models import SourcesResponse, Transaction
 from pipeline import sources_for
@@ -62,7 +62,7 @@ def create_app(*, connect: Callable[[], psycopg.Connection], embedder, client: L
 def main() -> None:
     import uvicorn
 
-    from rag import Embedder
+    from cost_audit.index.rag import Embedder
 
     client = AnthropicClient()  # fails fast when LLM_MODEL or ANTHROPIC_API_KEY is missing
     con = store.connect()

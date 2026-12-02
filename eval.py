@@ -87,7 +87,7 @@ def run_gate(labeled: list[LabeledTransaction], search: SearchFn) -> GateResult:
 
 
 def postgres_search_fn(con, embedder) -> SearchFn:
-    from search import Filters, search
+    from cost_audit.index.search import Filters, search
 
     def run(query: str, gate: GateFilters) -> list[str]:
         filters = Filters(schemes=(gate.scheme,), country=gate.country, doc_types=gate.doc_types)
@@ -181,8 +181,7 @@ def main() -> int:
     report.add_argument("--dsn", help="Postgres URL; default $DATABASE_URL, else the local compose service")
     args = parser.parse_args()
 
-    import rag
-    import store
+    from cost_audit.index import rag, store
 
     con = store.connect(args.dsn)
     embedder = rag.Embedder(store.get_meta(con)["model"])

@@ -16,8 +16,7 @@ from typing import Any
 import psycopg
 from mcp.server.mcpserver import MCPServer
 
-import search
-import store
+from cost_audit.index import search, store
 from judge import SYSTEM_PROMPT, is_sendable, quote_errors, sendable
 from models import Transaction
 from routing import Candidate, Rules, find_candidates
@@ -93,7 +92,7 @@ def create_server(*, connect: Callable[[], psycopg.Connection], embedder) -> MCP
 
 
 def main() -> None:
-    from rag import Embedder
+    from cost_audit.index.rag import Embedder
 
     con = store.connect()
     meta = store.get_meta(con)

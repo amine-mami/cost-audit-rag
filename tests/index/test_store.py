@@ -6,7 +6,7 @@ import numpy as np
 from helpers import chunk as make_chunk
 from helpers import document as make_document
 
-import store
+from cost_audit.index import store
 
 
 def test_init_schema_is_idempotent(pg):

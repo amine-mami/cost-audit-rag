@@ -8,7 +8,7 @@ from urllib.parse import urlsplit, urlunsplit
 import psycopg
 import pytest
 
-import store
+from cost_audit.index import store
 
 TEST_DB = "cost_audit_test"
 

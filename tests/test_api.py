@@ -7,8 +7,8 @@ import pytest
 from fastapi.testclient import TestClient
 from helpers import FakeClient, FakeEmbedder, seed, unit
 
-import store
 from api import create_app
+from cost_audit.index import store
 from judge import LLMUnavailable
 
 ROW = "|**Visa Consumer Credit**|Card-Not-Present|1.15%|"

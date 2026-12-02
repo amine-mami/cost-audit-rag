@@ -7,8 +7,8 @@ import zlib
 import numpy as np
 import pymupdf
 
-import store
-from store import ChunkRow, DocumentRow
+from cost_audit.index import store
+from cost_audit.index.store import ChunkRow, DocumentRow
 
 
 def document(doc_key: str = "d1", **overrides) -> DocumentRow:
@@ -68,7 +68,7 @@ class FakeEmbedder:
 
 def hit(**overrides):
     """A search.Hit with neutral defaults, for tests that need no database."""
-    from search import Hit
+    from cost_audit.index.search import Hit
 
     fields = {
         "chunk_id": 1, "score": 0.03, "bm25_rank": 1, "vector_rank": 1, "doc_key": "d1", "source_id": "mastercard-europe",

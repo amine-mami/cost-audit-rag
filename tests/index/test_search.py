@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from helpers import seed, unit
 
-from search import Filters, search
+from cost_audit.index.search import Filters, search
 
 
 def _sources(hits) -> list[str]:

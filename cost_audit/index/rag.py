@@ -1,7 +1,7 @@
 """Index builder and search CLI over the crawled corpus.
 
-    uv run python rag.py build                       # index corpus/manifest.jsonl into Postgres
-    uv run python rag.py search "query" [filters]    # hybrid keyword + vector search with citations
+    uv run python -m cost_audit.index.rag build                       # index corpus/manifest.jsonl into Postgres
+    uv run python -m cost_audit.index.rag search "query" [filters]    # hybrid keyword + vector search with citations
 
 The index lives in Postgres with pgvector (`docker compose up -d db`, see store.py for the schema):
     documents   one row per manifest record
@@ -29,10 +29,14 @@ from typing import NamedTuple
 
 import numpy as np
 
-import search
-import store
-import versions
-from chunking import MAX_CHARS, Chunk, chunk_markdown, context_line, embedding_text
+from cost_audit.index import search, store, versions
+from cost_audit.index.chunking import (
+    MAX_CHARS,
+    Chunk,
+    chunk_markdown,
+    context_line,
+    embedding_text,
+)
 
 DEFAULT_MODEL = "intfloat/multilingual-e5-base"
 E5_MODELS = {"intfloat/multilingual-e5-small": 384, "intfloat/multilingual-e5-base": 768}
@@ -233,7 +237,7 @@ def _search(args: argparse.Namespace) -> None:
     con = store.connect(args.dsn)
     meta = store.get_meta(con)
     if "model" not in meta:
-        raise SystemExit("the index is empty: run `uv run python rag.py build` first")
+        raise SystemExit("the index is empty: run `uv run python -m cost_audit.index.rag build` first")
     filters = search.Filters(
         schemes=(args.scheme,) if args.scheme else None, country=args.country,
         doc_types=tuple(args.doc_types) if args.doc_types else None,
