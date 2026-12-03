@@ -1,19 +1,16 @@
 # cost-audit-rag
 
-A versioned corpus of public card-fee publications (interchange tables, the few
-public scheme fees, regulations, rulebooks) for the airline payment cost audit,
+A versioned corpus of public card interchange publications (interchange tables,
+regulations, rulebooks) for the airline payment cost audit,
 and a retrieval (RAG) index over it, in Postgres with pgvector, that cites the source page for "why does
 this rate apply?". An HTTP API takes a card transaction and returns the interchange table section in force
 on its date, so the audit can compute the intended fee from it. Exact fee math comes from the cited section,
 not from retrieved text.
 
-## What the corpus can and cannot contain
+## What the corpus contains
 
-| Fee layer | Public? | Where it comes from here |
-|---|---|---|
-| Interchange | Mostly, per scheme and market | Scheme sites, regulators, acquirer copies |
-| Scheme fees | Rarely | Mastercard Canada assessment fee, Colombian clearing and processing fees (published under Decree 1692 of 2020); otherwise your acquirer's pass-through list |
-| Acquirer markup | No (contractual) | Your acquirer schedules, saved by hand (`acquirer-fee-schedules`) |
+Interchange only: scheme sites, regulators and acquirer-published copies of the interchange tables, plus the
+regulations, rulebooks and surveys around them. Scheme fees and acquirer markup are out of scope.
 
 ## Collect
 
@@ -232,7 +229,7 @@ PDF tables convert well in most files, but merged header cells sometimes split
 
 ## Coverage (run of 2026-11-22)
 
-115 documents. Markets follow the airline datasets in `~/cost-audit`: Finnair
+112 documents. Markets follow the airline datasets in `~/cost-audit`: Finnair
 (EUR, issuers mostly FI, then US, DE, GB, NO, SE, EE), Avianca (Colombia, Brazil)
 and PAL (Philippines).
 
@@ -242,7 +239,7 @@ and PAL (Philippines).
 | US | Visa USA and Interlink fees | 2026-2027 US rates | Regulation II page, Kansas City Fed US history |
 | Canada | Visa Canada | Latest PDFs not archived; Fiserv's consolidated PDF covers Visa, Mastercard, Amex, Discover, UnionPay | |
 | Australia, Asia-Pacific | AP intra-regional and inter-regional tables; domestic page has definitions only (rates load by JavaScript) | PDFs not archived; RBA undertaking only | RBA varied standards (2026 review) |
-| Colombia | Visa domestic (Visa, and Credibanco's July 2026 copy), VCSS clearing fees | Domestic processing fees (2 PDFs); latest interchange and acquirer commissions not archived | Redeban blocks automated clients |
+| Colombia | Visa domestic (Visa, and Credibanco's July 2026 copy) | Latest interchange not archived | |
 | Brazil | Visa HTML tables | Page renders by JavaScript, no links | Kansas City Fed public-authority survey |
 | Philippines | Nothing public | Nothing public | No BSP interchange rules found |
 | Global | Visa Core Rules (936 pages) | Mastercard Rules (503 pages) | Kansas City Fed country surveys (charts are graphics: read the PDF) |
@@ -255,13 +252,8 @@ source's metadata and `via: manual`. Open these in a browser:
 | Source id | Document |
 |---|---|
 | `mastercard-canada` | https://www.mastercard.com/content/dam/mccom/ca/en/business/support/documents/interchange-criteria-rates-aug12026-upcoming-rates-en.pdf |
-| `mastercard-canada-assessment` | https://www.mastercard.com/content/dam/mccom/ca/en/business/documents/network-assessment-fee-as-of-july20-2026-english.pdf |
 | `mastercard-australia` | Domestic CREDIT, DEBIT and PREPAID POS PDFs linked from https://www.mastercard.com/au/en/business/support/merchant-interchange-rates.html |
 | `visa-australia` | https://www.visa.com.au/about-visa/interchange.html, saved after the tables render (Save Page As, HTML) |
 | `mastercard-colombia` | https://www.mastercard.com/content/dam/mccom/lac/col/colombia-administradora/pdfs/otras-publicaciones/refresh-mayo-2026/1q-2026-tarifas-de-intercambio.pdf |
-| `mastercard-colombia-acquirers` | The seven `mayo26-comision-*` and `mayo26-costos-*` PDFs on https://www.mastercard.com/co/es/colombia-administradora.html |
-| `redeban-colombia` | https://redeban.com/sites/default/files/2026-07/Informacion-de-tarifas-costos-y-requisitos-de-vinculacion-del-comercio_0726.pdf |
-| `acquirer-fee-schedules` | Your acquirers' fee schedules and scheme-fee pass-through lists |
 
-`corpus/inbox/` and the converted copies of `acquirer-fee-schedules` are git-ignored
-because acquirer contracts are confidential.
+`corpus/inbox/` is git-ignored: hand-saved files may be confidential.

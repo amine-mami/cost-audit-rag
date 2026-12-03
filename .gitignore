@@ -1,6 +1,4 @@
 .venv/
 __pycache__/
-# Hand-saved files: may include confidential acquirer fee schedules.
+# Hand-saved files: may be confidential.
 corpus/inbox/
-corpus/raw/acquirer-fee-schedules/
-corpus/text/acquirer-fee-schedules/

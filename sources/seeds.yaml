@@ -1,5 +1,5 @@
-# Source inventory: official publications of card interchange, plus the few
-# scheme-fee and acquirer-fee documents that regulators force into the open.
+# Source inventory: official publications of card interchange, plus the
+# regulations, rulebooks and surveys that give them context.
 #
 # One entry per seed. Fields:
 #   id         unique slug; folder name under corpus/raw, corpus/text, corpus/inbox
@@ -8,7 +8,7 @@
 #   region     label for the area the source covers
 #   countries  ISO 3166-1 alpha-2 codes; [] when a source spans many countries
 #              (each document then gets a country_hint from its link text)
-#   doc_type   interchange | scheme_fee | acquirer_fee | regulation | rulebook | survey
+#   doc_type   interchange | regulation | rulebook | survey
 #   url        seed: an HTML page or a direct document; omit for inbox-only sources
 #   via        live (default) | wayback | manual
 #              wayback: the host blocks automated clients (mastercard.com answers
@@ -188,17 +188,6 @@ sources:
     via: wayback
     follow: '/interchange[^/]*\.pdf$'
 
-  - id: mastercard-canada-assessment
-    publisher: Mastercard Canada
-    scheme: mastercard
-    region: CA
-    countries: [CA]
-    doc_type: scheme_fee
-    url: https://www.mastercard.com/ca/en/business/support/merchant-interchange-rates.html
-    via: wayback
-    follow: '/network-assessment-fee[^/]*\.pdf$'
-    notes: One of the few scheme fees a network publishes itself.
-
   - id: fiserv-canada
     publisher: Fiserv (First Data Canada)
     scheme: multi
@@ -284,15 +273,6 @@ sources:
     url: https://www.credibanco.com/wp-content/uploads/2026/07/tasas-intercambio-visa-Jul-26.pdf
     notes: Acquirer-published copy of Visa Colombia domestic rates, July 2026 revision.
 
-  - id: visa-colombia-vcss-fees
-    publisher: Visa Colombia Support Services
-    scheme: visa
-    region: CO
-    countries: [CO]
-    doc_type: scheme_fee
-    url: https://www.visa-em.com/content/dam/VCOM/regional/lac/SPA/Colombia/visa-colombia-support-services/tarifas-y-comisiones-vcss.pdf
-    notes: Clearing and settlement fees, published because VCSS is a supervised payment system.
-
   - id: mastercard-colombia
     publisher: Mastercard Colombia Administradora
     scheme: mastercard
@@ -304,35 +284,6 @@ sources:
     follow: '/otras-publicaciones/.*tarifas-de-intercambio[^/]*\.pdf$'
     notes: Max/min interchange per merchant category, including airlines (AEROLINEAS).
 
-  - id: mastercard-colombia-processing
-    publisher: Mastercard Colombia Administradora
-    scheme: mastercard
-    region: CO
-    countries: [CO]
-    doc_type: scheme_fee
-    url: https://www.mastercard.com/co/es/colombia-administradora.html
-    via: wayback
-    follow: '/otras-publicaciones/.*tarifas-de-procesamiento[^/]*\.pdf$'
-
-  - id: mastercard-colombia-acquirers
-    publisher: Mastercard Colombia Administradora
-    scheme: mastercard
-    region: CO
-    countries: [CO]
-    doc_type: acquirer_fee
-    url: https://www.mastercard.com/co/es/colombia-administradora.html
-    via: wayback
-    follow: '/otras-publicaciones/.*(comision-|costos-y-requisitos)[^/]*\.pdf$'
-    notes: Merchant commissions reported by acquirers and aggregators under Decree 1692 of 2020.
-
-  - id: redeban-colombia
-    publisher: Redeban
-    scheme: mastercard
-    region: CO
-    countries: [CO]
-    doc_type: acquirer_fee
-    url: https://redeban.com/sites/default/files/2026-07/Informacion-de-tarifas-costos-y-requisitos-de-vinculacion-del-comercio_0726.pdf
-
   # ── Brazil ────────────────────────────────────────────────────────────────
   - id: visa-brazil
     publisher: Visa Brasil
@@ -343,15 +294,3 @@ sources:
     url: https://www.visa.com.br/sobre-a-visa/geral/tarifas-intercambio.html
     save_page: true
     notes: Rates are HTML tables on the page.
-
-  # ── Inbox-only (no public source) ─────────────────────────────────────────
-  - id: acquirer-fee-schedules
-    publisher: acquirer (contractual)
-    scheme: multi
-    region: global
-    countries: []
-    doc_type: acquirer_fee
-    via: manual
-    notes: >-
-      Your acquirers' fee schedules and scheme-fee pass-through lists. Scheme
-      fees are not public, so this is the only reliable source for that layer.

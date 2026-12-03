@@ -2,7 +2,7 @@
 
 Written 2026-12-01 from `docs/coverage.csv` (`uv run python -m cost_audit.evaluation.coverage --csv docs/coverage.csv`), after
 `python -m cost_audit.ingest.crawl --history --since 2025-01-01` was run for **visa-europe** (+63 versions) and **mastercard-europe**
-(+25 versions) only, and after the four files in `corpus/inbox/` were ingested. Regenerate the matrix after
+(+25 versions) only, and after the three files in `corpus/inbox/` were ingested. Regenerate the matrix after
 every crawl.
 
 How to read the matrix: a month is `ok` when a table with a known date on or before the first day of that month
@@ -79,12 +79,8 @@ Sources worth running next, in order of how many transactions they price: `maste
 | Source id | File |
 |---|---|
 | `mastercard-canada` | `interchange-criteria-rates-aug12026-upcoming-rates-en.pdf` (valid from 2026-08-01) |
-| `mastercard-canada-assessment` | `network-assessment-fee-as-of-july20-2026-english.pdf` (a scheme fee: out of v1 scope) |
 | `mastercard-colombia` | `1q-2026-tarifas-de-intercambio.pdf` |
 | `visa-australia` | the saved, rendered interchange page |
-
-Still to save from the README's list: the seven Mastercard Colombia acquirer commission PDFs and Redeban's tariff
-PDF (acquirer layers: out of v1 scope).
 
 ## 6. Out of v1 scope
 
