@@ -30,6 +30,9 @@ From the repository root:
    `uv run python -m cost_audit.ingest.crawl --only mastercard-canada mastercard-australia visa-australia mastercard-colombia`
 6. `uv run python -m cost_audit.index.rag build`
 7. `uv run python -m cost_audit.index.rag search "Visa consumer credit card not present interchange" --country FI`
+8. Use it: "Source finder API" below starts the HTTP API (`uv run python -m cost_audit.interfaces.api`, needs an LLM
+   key), and "Use it from Claude Code (MCP, no LLM key)" registers the retrieval server
+   (`claude mcp add --transport stdio interchange -- uv run --directory "$PWD" python -m cost_audit.interfaces.mcp_server`).
 
 The corpus (`corpus/raw`, `corpus/text`, `corpus/manifest.jsonl`) and the index are generated on your machine;
 they are not in the repository.
@@ -40,7 +43,7 @@ they are not in the repository.
 |---|---|---|
 | `DATABASE_URL` | `postgresql://cost_audit:cost_audit@127.0.0.1:54329/cost_audit` | everything that touches the index: `rag build`, `rag search`, the API, the MCP server, the tests |
 | `ANTHROPIC_API_KEY` | none | the HTTP API (it calls an LLM as judge) and `eval report --judge`; the MCP route needs none |
-| `LLM_MODEL` | none | the HTTP API |
+| `LLM_MODEL` | none | the HTTP API, `eval report --judge` |
 | `LLM_MAX_TOKENS` | 1500 | the HTTP API (a reasoning model needs several thousand) |
 | `ANTHROPIC_BASE_URL` | Anthropic's API | the HTTP API, to use an Anthropic-compatible endpoint (OpenRouter: `https://openrouter.ai/api`) |
 | `PORT` | 8000 | the HTTP API |

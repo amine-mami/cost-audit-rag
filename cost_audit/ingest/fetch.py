@@ -1,4 +1,4 @@
-"""Polite HTTP for the crawler: robots.txt, spacing per host, retries, the Wayback Machine, link discovery."""
+"""Polite HTTP for the crawler: robots.txt, spacing per host, retries, the Wayback Machine."""
 
 from __future__ import annotations
 
