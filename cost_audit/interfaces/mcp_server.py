@@ -92,7 +92,7 @@ def create_server(*, connect: Callable[[], psycopg.Connection], embedder) -> MCP
 
 
 def main() -> None:
-    from cost_audit.index.rag import Embedder
+    from cost_audit.index.embedder import Embedder
 
     con = store.connect()
     meta = store.get_meta(con)

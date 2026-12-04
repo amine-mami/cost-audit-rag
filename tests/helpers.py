@@ -53,7 +53,7 @@ def pseudo_vector(text: str) -> np.ndarray:
 
 
 class FakeEmbedder:
-    """Stands in for rag.Embedder: deterministic vectors, counts what it embedded."""
+    """Stands in for embedder.Embedder: deterministic vectors, counts what it embedded."""
 
     def __init__(self) -> None:
         self.embedded = 0

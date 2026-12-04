@@ -62,7 +62,7 @@ def create_app(*, connect: Callable[[], psycopg.Connection], embedder, client: L
 def main() -> None:
     import uvicorn
 
-    from cost_audit.index.rag import Embedder
+    from cost_audit.index.embedder import Embedder
 
     client = AnthropicClient()  # fails fast when LLM_MODEL or ANTHROPIC_API_KEY is missing
     con = store.connect()

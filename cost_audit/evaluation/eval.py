@@ -107,10 +107,11 @@ def main() -> int:
     report.add_argument("--dsn", help="Postgres URL; default $DATABASE_URL, else the local compose service")
     args = parser.parse_args()
 
-    from cost_audit.index import rag, store
+    from cost_audit.index import store
+    from cost_audit.index.embedder import Embedder
 
     con = store.connect(args.dsn)
-    embedder = rag.Embedder(store.get_meta(con)["model"])
+    embedder = Embedder(store.get_meta(con)["model"])
 
     labeled, skipped = load_adyen(args.adyen, args.merchant_country.upper(), args.limit)
     client = None
