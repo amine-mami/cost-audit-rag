@@ -7,6 +7,61 @@ this rate apply?". An HTTP API takes a card transaction and returns the intercha
 on its date, so the audit can compute the intended fee from it. Exact fee math comes from the cited section,
 not from retrieved text.
 
+## Requirements
+
+- Python 3.12 or newer, managed with [`uv`](https://docs.astral.sh/uv/).
+- Docker with Compose (Postgres + pgvector runs in a container).
+- Internet access to the publishers' sites, the Internet Archive and Hugging Face (the embedding model is
+  downloaded on first use).
+- About 1 GB of disk for the embedding model and about 40 MB for the corpus.
+- 25 to 45 minutes for the first index build on CPU.
+
+## Quick start
+
+From the repository root:
+
+1. `uv sync`
+2. `docker compose up -d --wait db`
+3. `uv run pytest -q`
+4. `uv run python -m cost_audit.ingest.crawl` takes about 20 minutes. Exit code 1 means a source failed or was
+   partial: see `corpus/runs/<timestamp>.json`.
+5. Save the hand-saved files listed in "Filling gaps by hand" into `corpus/inbox/<source id>/`, then run
+   `uv run python -m cost_audit.ingest.crawl --only mastercard-canada mastercard-australia visa-australia mastercard-colombia`
+6. `uv run python -m cost_audit.index.rag build`
+7. `uv run python -m cost_audit.index.rag search "Visa consumer credit card not present interchange" --country FI`
+
+The corpus (`corpus/raw`, `corpus/text`, `corpus/manifest.jsonl`) and the index are generated on your machine;
+they are not in the repository.
+
+## Configuration
+
+| Variable | Default | Needed by |
+|---|---|---|
+| `DATABASE_URL` | `postgresql://cost_audit:cost_audit@127.0.0.1:54329/cost_audit` | everything that touches the index: `rag build`, `rag search`, the API, the MCP server, the tests |
+| `ANTHROPIC_API_KEY` | none | the HTTP API (it calls an LLM as judge) and `eval report --judge`; the MCP route needs none |
+| `LLM_MODEL` | none | the HTTP API |
+| `LLM_MAX_TOKENS` | 1500 | the HTTP API (a reasoning model needs several thousand) |
+| `ANTHROPIC_BASE_URL` | Anthropic's API | the HTTP API, to use an Anthropic-compatible endpoint (OpenRouter: `https://openrouter.ai/api`) |
+| `PORT` | 8000 | the HTTP API |
+
+Crawling, building, searching and the MCP server need none of the LLM variables.
+
+## Troubleshooting
+
+- **Port 54329 is already in use**: another Postgres or a stale container holds it. Stop that one, or change the
+  host port in `docker-compose.yml` and set `DATABASE_URL` to match.
+- **`docker compose` cannot connect to the Docker daemon**: start Docker, then `docker compose up -d --wait db`.
+- **A source is reported `blocked` or `not_archived`**: the publisher refuses automated clients, or the Internet
+  Archive never captured the file. Save the document by hand (see "Filling gaps by hand") and re-run the crawl
+  for that source.
+- **`rag build` or `rag search` on an empty corpus or index**: neither prints a friendly message; both stop with
+  a Python traceback. `rag build` on a corpus directory with no `manifest.jsonl` ends with
+  `FileNotFoundError: [Errno 2] No such file or directory: '<corpus>/manifest.jsonl'`; run the crawl first.
+  `rag search` against a database that has never been built ends with
+  `psycopg.errors.UndefinedTable: relation "meta" does not exist`; run `rag build` first.
+- **`eval report` has nothing to read**: it needs a private Adyen transaction extract (`--adyen <csv>`) that is
+  not in this repository.
+
 ## What the corpus contains
 
 Interchange only: scheme sites, regulators and acquirer-published copies of the interchange tables, plus the
@@ -47,7 +102,7 @@ The index lives in Postgres (`documents`, `chunks`; schema in `store.py`). `DATA
   every crawl. The first build embeds about 4,500 chunks in 25 to 45 minutes on CPU
   (12 cores); later builds only embed new or re-indexed documents, and always refresh each
   chunk's validity date without re-embedding. Changing the model or `INDEX_VERSION` in
-  `rag.py` rebuilds from scratch.
+  `builder.py` rebuilds from scratch.
 - Chunks follow the Markdown structure: headings (PDF titles wrapped over several lines
   are rejoined) give each chunk its section path, tables split by rows and repeat their
   header, and a context line (title, publisher, scheme, document type, countries,
@@ -149,9 +204,7 @@ your session; confidential documents and acquirer fee schedules are never return
 uv run python -m cost_audit.ingest.crawl --history --since 2025-01-01     # add the Wayback versions of every stored document
 uv run python -m cost_audit.index.rag build
 uv run python -m cost_audit.evaluation.coverage --csv docs/coverage.csv   # per scheme, class, merchant country and month
-uv run python -m cost_audit.evaluation.eval gate                          # retrieval-only hit rate on the GGH sample
-uv run python -m cost_audit.evaluation.eval report --ggh "data/ggh_output/<file>.csv" [--judge]
-uv run python -m cost_audit.evaluation.eval report --adyen ~/cost-audit/data/ay_with_card_details_clean.csv --merchant-country FI --limit 2000
+uv run python -m cost_audit.evaluation.eval report --adyen <adyen-extract.csv> --merchant-country FI --limit 2000   # private extract, not in the repo
 ```
 
 - A full history run takes hours. It prints a timestamped line for every step (listing capture, document,
@@ -176,15 +229,20 @@ uv run python -m cost_audit.evaluation.eval report --adyen ~/cost-audit/data/ay_
 ```
 sources/seeds.yaml                      source inventory (edit this to add markets)
 cost_audit/ingest/                      collect publications into the corpus
-  crawl.py                              collector (and --history)
+  crawl.py                              collector CLI
+  models.py, links.py                   sources and their origins; link discovery and URL names
+  report.py, progress.py                per-source outcomes and run report; progress output
+  history.py, robots.py                 Wayback history crawl; robots.txt policy
   fetch.py, convert.py, corpus.py       polite HTTP + Wayback; PDF/HTML to Markdown and hints; the on-disk corpus
 cost_audit/index/                       chunk, embed, store and search
-  rag.py, chunking.py                   index builder, embeddings, search CLI; chunking and the text each chunk is indexed as
+  rag.py                                the CLI (build, search)
+  builder.py, embedder.py               index build and INDEX_VERSION; the embedding model
+  chunking.py, context.py               chunking; the context line and the text each chunk is embedded as
   store.py, search.py                   Postgres schema and writes; hybrid search
   versions.py                           validity dates, family keys, tables in force
 cost_audit/finder/                      one transaction in, cited sections out
   routing.py, routing_rules.yaml        geography classes and the documents that define each
-  judge.py                              LLM selection of sections, with verbatim-quote checks
+  llm.py, judge.py                      prompts and LLM client; LLM selection of sections, with verbatim-quote checks
   pipeline.py, models.py                the source finder
 cost_audit/interfaces/                  the source finder over HTTP and MCP
   api.py                                the HTTP API
@@ -192,13 +250,13 @@ cost_audit/interfaces/                  the source finder over HTTP and MCP
 cost_audit/evaluation/                  checking retrieval against real transactions
   adapters.py, eval.py, coverage.py     transaction extracts, evaluation, coverage matrix
 docker-compose.yml                      Postgres + pgvector (127.0.0.1:54329)
-corpus/raw/<source>/<hash12>-<name>     original bytes
-corpus/text/<source>/<hash12>-<name>.md Markdown; PDFs carry <!-- page N --> markers for citations
-corpus/inbox/<source>/                  files you save by hand (PDF or HTML); ingested every run
-corpus/manifest.jsonl                   one record per (source, url, sha256)
+corpus/raw/<source>/<hash12>-<name>     original bytes (generated, git-ignored)
+corpus/text/<source>/<hash12>-<name>.md Markdown; PDFs carry <!-- page N --> markers for citations (generated, git-ignored)
+corpus/inbox/<source>/                  files you save by hand (PDF or HTML); ingested every run (git-ignored)
+corpus/manifest.jsonl                   one record per (source, url, sha256) (generated, git-ignored)
 corpus/version_overrides.yaml           hand corrections of validity dates, family keys, confidentiality
-corpus/runs/<timestamp>.json            per-source outcome of each run
-tests/                                  pytest, one folder per package (needs `docker compose up -d db`)
+corpus/runs/<timestamp>.json            per-source outcome of each run (generated, git-ignored)
+tests/                                  pytest, one folder per package (needs `docker compose up -d --wait db`)
 ```
 
 Manifest fields worth knowing:
@@ -229,9 +287,8 @@ PDF tables convert well in most files, but merged header cells sometimes split
 
 ## Coverage (run of 2026-11-22)
 
-112 documents. Markets follow the airline datasets in `~/cost-audit`: Finnair
-(EUR, issuers mostly FI, then US, DE, GB, NO, SE, EE), Avianca (Colombia, Brazil)
-and PAL (Philippines).
+112 documents. Markets: Europe (EUR merchants, issuers mostly in the same country, then the US, Germany,
+the UK, Norway, Sweden and Estonia), Colombia and Brazil, and the Philippines.
 
 | Market | Visa | Mastercard | Regulation, other |
 |---|---|---|---|
@@ -256,4 +313,5 @@ source's metadata and `via: manual`. Open these in a browser:
 | `visa-australia` | https://www.visa.com.au/about-visa/interchange.html, saved after the tables render (Save Page As, HTML) |
 | `mastercard-colombia` | https://www.mastercard.com/content/dam/mccom/lac/col/colombia-administradora/pdfs/otras-publicaciones/refresh-mayo-2026/1q-2026-tarifas-de-intercambio.pdf |
 
-`corpus/inbox/` is git-ignored: hand-saved files may be confidential.
+`corpus/inbox/` is git-ignored: hand-saved files may be confidential. Re-run only these sources with
+`uv run python -m cost_audit.ingest.crawl --only <source id> ...`.
