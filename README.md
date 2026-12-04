@@ -22,7 +22,8 @@ From the repository root:
 
 1. `uv sync`
 2. `docker compose up -d --wait db`
-3. `uv run pytest -q`
+3. `uv run pytest -q`. On a fresh clone one test is skipped (`no corpus manifest`) until the crawl in step 4 has
+   written `corpus/manifest.jsonl`.
 4. `uv run python -m cost_audit.ingest.crawl` takes about 20 minutes. Exit code 1 means a source failed or was
    partial: see `corpus/runs/<timestamp>.json`.
 5. Save the hand-saved files listed in "Filling gaps by hand" into `corpus/inbox/<source id>/`, then run
