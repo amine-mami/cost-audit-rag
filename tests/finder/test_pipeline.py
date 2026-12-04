@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 from helpers import FakeClient, FakeEmbedder, seed, unit
 
-from cost_audit.finder.judge import LLMUnavailable
+from cost_audit.finder.llm import LLMUnavailable
 from cost_audit.finder.models import Transaction
 from cost_audit.finder.pipeline import sources_for
 

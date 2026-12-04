@@ -14,7 +14,7 @@ import psycopg
 from fastapi import FastAPI, HTTPException
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from cost_audit.finder.judge import AnthropicClient, LLMClient, LLMUnavailable
+from cost_audit.finder.llm import AnthropicClient, LLMClient, LLMUnavailable
 from cost_audit.finder.models import SourcesResponse, Transaction
 from cost_audit.finder.pipeline import sources_for
 from cost_audit.index import store

@@ -116,7 +116,7 @@ def main() -> int:
     labeled, skipped = load_adyen(args.adyen, args.merchant_country.upper(), args.limit)
     client = None
     if args.judge:
-        from cost_audit.finder.judge import AnthropicClient
+        from cost_audit.finder.llm import AnthropicClient
 
         client = AnthropicClient()
     print(f"{len(labeled)} transactions" + (f"; skipped {skipped}" if skipped else "") + "\n")

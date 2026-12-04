@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
-from cost_audit.finder.judge import LLMClient, judge
+from cost_audit.finder.judge import judge
+from cost_audit.finder.llm import LLMClient
 from cost_audit.finder.models import Section, SourcesResponse, Transaction
 from cost_audit.finder.routing import Plan, Rules, find_candidates
 

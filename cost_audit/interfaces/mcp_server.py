@@ -16,7 +16,8 @@ from typing import Any
 import psycopg
 from mcp.server.mcpserver import MCPServer
 
-from cost_audit.finder.judge import SYSTEM_PROMPT, is_sendable, quote_errors, sendable
+from cost_audit.finder.judge import is_sendable, quote_errors, sendable
+from cost_audit.finder.llm import SYSTEM_PROMPT
 from cost_audit.finder.models import Transaction
 from cost_audit.finder.routing import Candidate, Rules, find_candidates
 from cost_audit.index import search, store

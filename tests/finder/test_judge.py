@@ -10,14 +10,13 @@ import pytest
 from helpers import FakeClient, hit
 
 from cost_audit.finder.judge import (
-    AnthropicClient,
     JudgedSection,
-    LLMUnavailable,
     judge,
     render_user_prompt,
     sendable,
     verify,
 )
+from cost_audit.finder.llm import AnthropicClient, LLMUnavailable
 from cost_audit.finder.models import Transaction
 from cost_audit.finder.routing import Candidate, GeographyClass
 from cost_audit.index.versions import Selected
