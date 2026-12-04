@@ -4,13 +4,7 @@ from datetime import date
 from decimal import Decimal
 
 from cost_audit.evaluation.adapters import LabeledTransaction
-from cost_audit.evaluation.eval import (
-    GateFilters,
-    gate_filters,
-    gate_query,
-    rate_in_text,
-    run_gate,
-)
+from cost_audit.evaluation.eval import rate_in_text
 from cost_audit.finder.models import Transaction
 
 
@@ -35,47 +29,6 @@ def test_rate_in_text_rejects_neighbouring_numbers():
     assert not rate_in_text("| Credit | 1.55% |", 1.5)
     assert not rate_in_text("| Credit | 1.505% |", 1.5)
     assert not rate_in_text("| Credit | 1.50 EUR |", 1.5)
-
-
-def test_gate_filters_use_scheme_merchant_country_and_interchange_documents():
-    assert gate_filters(_labeled(1, 1.5).transaction) == GateFilters("mastercard", "GB", ("interchange",))
-
-
-def test_gate_query_mentions_product_channel_and_issuer():
-    query = gate_query(_labeled(1, 1.5).transaction)
-    for word in ("mastercard", "consumer", "credit", "Mastercard Consumer Credit", "card not present", "Ireland"):
-        assert word in query
-
-
-def test_run_gate_counts_hits_with_fake_search():
-    labeled = [_labeled(1, 1.5), _labeled(2, 2.0)]
-
-    def search(query: str, filters: GateFilters) -> list[str]:
-        return ["| a | 1.50% |", "| b | 0.30% |"]
-
-    result = run_gate(labeled, search)
-    assert (result.hits, result.total, result.missed_rows) == (1, 2, [2])
-
-
-def test_run_gate_skips_rows_without_a_charged_rate():
-    result = run_gate([_labeled(1, 1.5), LabeledTransaction(_labeled(2, 1.5).transaction, None, 2)],
-                      lambda q, f: ["1.50%"])
-    assert (result.hits, result.total, result.missed_rows) == (1, 1, [])
-
-
-def test_postgres_search_fn_applies_the_gate_filters(pg):
-    from helpers import FakeEmbedder, seed, unit
-
-    from cost_audit.evaluation.eval import postgres_search_fn
-
-    seed(pg, "ok", text="Consumer credit | 1.50%", vector=unit(0),
-         doc={"source_id": "ok", "scheme": "mastercard", "country_hint": ["GB"]})
-    seed(pg, "wrong-scheme", text="Consumer credit | 1.50%", vector=unit(1),
-         doc={"source_id": "ws", "scheme": "visa", "country_hint": ["GB"]})
-    seed(pg, "wrong-type", text="Consumer credit | 1.50%", vector=unit(2),
-         doc={"source_id": "wt", "scheme": "mastercard", "country_hint": ["GB"], "doc_type": "regulation"})
-    search = postgres_search_fn(pg, FakeEmbedder())
-    assert search("consumer credit", GateFilters("mastercard", "GB", ("interchange",))) == ["Consumer credit | 1.50%"]
 
 
 def _seed_fi(pg):

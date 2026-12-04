@@ -49,11 +49,11 @@ The four Visa Europe files an earlier lookup reported as not archived (`cyprus-2
 These transactions are answered `no_rule` (or only with the PSR regulation) because the schemes do not publish a
 table the system could cite:
 
-- **UK merchant, non-UK card** (UK-EEA and inter-regional). In the GGH sample this is 125 Visa and 38 Mastercard
-  rows (UK merchant, Irish card) plus 34 rows with a US card. The only public sources are the PSR's UK-EEA
+- **UK merchant, non-UK card** (UK-EEA and inter-regional). There is no public table for this case. The only
+  public sources are the PSR's UK-EEA
   cross-border documents (`uk-psr-cross-border-review`, `uk-psr-cross-border-cap-consultation`), which describe
-  the consumer card-not-present rates and not the commercial-card rates in those rows. Ask the UK acquirer
-  (Worldline in the GGH extract) for its UK-EEA and inter-regional interchange schedule. Acquirer guides found
+  the consumer card-not-present rates and not commercial-card rates. Ask the UK acquirer
+  for its UK-EEA and inter-regional interchange schedule. Acquirer guides found
   on the web (for example Cashflows' "Interchange & Scheme Fees" guide) give ranges such as "1.40% to 2.00%", not
   rates, so they were not added.
 - **Inbound inter-regional outside the EEA** (Australia, Canada, Colombia, Brazil, Philippines merchants with

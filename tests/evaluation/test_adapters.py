@@ -7,32 +7,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from cost_audit.evaluation.adapters import load_ggh
 from cost_audit.finder.models import Transaction
-
-FIXTURE = Path(__file__).parents[1] / "fixtures" / "ggh_sample.csv"
-
-
-def test_load_ggh_parses_wrapped_cp1252_rows():
-    first = load_ggh(FIXTURE)[0]
-    txn = first.transaction
-    assert (txn.scheme, txn.merchant_country, txn.issuer_country) == ("mastercard", "GB", "US")
-    assert (txn.segment, txn.funding, txn.channel) == ("consumer", "credit", "card_not_present")
-    assert txn.product_label == "Mastercard Consumer Credit"
-    assert txn.rate_date == date(2025, 3, 22)
-    assert (txn.amount, txn.currency, txn.mcc, txn.transaction_type) == (Decimal("436.5"), "GBP", "3022", "sale")
-    assert first.charged_rate_pct == 1.5
-    assert first.source_row == 1
-
-
-def test_load_ggh_maps_commercial_and_refund():
-    _, commercial, refund = load_ggh(FIXTURE)
-    assert (commercial.transaction.scheme, commercial.transaction.segment) == ("visa", "commercial")
-    assert commercial.transaction.issuer_country == "GB"
-    assert refund.transaction.transaction_type == "refund"
-    assert refund.transaction.amount == Decimal("34.4")  # the sign is carried by transaction_type
-    assert refund.charged_rate_pct == 0.0
-    assert refund.transaction.issuer_country == "IE"
 
 
 def _txn(**overrides):

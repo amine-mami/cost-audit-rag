@@ -1,12 +1,6 @@
 """Evaluation of retrieval against the interchange rate a transaction extract says was charged.
 
-    uv run python -m cost_audit.evaluation.eval gate --ggh <csv> --out eval/gate_postgres.json
-    uv run python -m cost_audit.evaluation.eval report --ggh <csv> [--judge]
     uv run python -m cost_audit.evaluation.eval report --adyen <csv> --merchant-country FI [--limit N] [--judge]
-
-`gate` runs the retrieval layer alone (same scheme, country and document-type filters, all
-versions, top 10, no date selection) over the GGH rows and counts the rows whose top chunks
-contain a table cell equal to the charged rate.
 
 `report` runs the whole path (routing, date selection, and with --judge the LLM) and counts, per scheme and
 geography class, the rows whose candidate sections (retrieval) or quoted rows (judged) contain the charged
@@ -17,50 +11,12 @@ may be mispriced, or the rate may sit in a chunk the table splitting cut away.""
 from __future__ import annotations
 
 import argparse
-import json
 import re
 from collections import Counter
-from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from pathlib import Path
 
-import pycountry
-
-from cost_audit.evaluation.adapters import LabeledTransaction, load_adyen, load_ggh
-from cost_audit.finder.models import Transaction
-
-GGH_CSV = Path("data/ggh_output/Cost Modelling Data Extract - GGH Data Solutions - 2026-01-08 to 2026-01-26.csv")
-
-
-@dataclass(frozen=True)
-class GateFilters:
-    scheme: str
-    country: str
-    doc_types: tuple[str, ...]
-
-
-SearchFn = Callable[[str, GateFilters], list[str]]  # (query, filters) -> texts of the top 10 chunks
-
-
-@dataclass(frozen=True)
-class GateResult:
-    hits: int
-    total: int
-    missed_rows: list[int]
-
-
-def gate_filters(txn: Transaction) -> GateFilters:
-    return GateFilters(txn.scheme, txn.merchant_country, ("interchange",))
-
-
-def gate_query(txn: Transaction) -> str:
-    country = pycountry.countries.get(alpha_2=txn.issuer_country) if txn.issuer_country else None
-    channel = {"card_not_present": "card not present ecommerce", "card_present": "card present point of sale"}
-    words = [
-        txn.scheme, txn.segment, txn.funding, txn.product_label, channel.get(txn.channel), "interchange fee",
-        country.name if country else txn.issuer_country,
-    ]
-    return " ".join(w for w in words if w and w != "unknown")
+from cost_audit.evaluation.adapters import LabeledTransaction, load_adyen
 
 
 def rate_in_text(text: str, rate_pct: float) -> bool:
@@ -70,30 +26,6 @@ def rate_in_text(text: str, rate_pct: float) -> bool:
     fractions = [fraction] + ([fraction[0]] if fraction.endswith("0") else [])
     alternatives = "|".join(f"{whole}[.,]{f}" for f in fractions)
     return re.search(rf"(?<![\d.,])(?:{alternatives})(?!\d)\s*%", text) is not None
-
-
-def run_gate(labeled: list[LabeledTransaction], search: SearchFn) -> GateResult:
-    hits, total, missed = 0, 0, []
-    for item in labeled:
-        if item.charged_rate_pct is None:
-            continue
-        total += 1
-        texts = search(gate_query(item.transaction), gate_filters(item.transaction))
-        if any(rate_in_text(text, item.charged_rate_pct) for text in texts):
-            hits += 1
-        else:
-            missed.append(item.source_row)
-    return GateResult(hits, total, missed)
-
-
-def postgres_search_fn(con, embedder) -> SearchFn:
-    from cost_audit.index.search import Filters, search
-
-    def run(query: str, gate: GateFilters) -> list[str]:
-        filters = Filters(schemes=(gate.scheme,), country=gate.country, doc_types=gate.doc_types)
-        return [hit.text for hit in search(con, query, embedder.query(query), filters, 10)]
-
-    return run
 
 
 @dataclass
@@ -167,15 +99,9 @@ def run_report(labeled: list[LabeledTransaction], con, embedder, client) -> Repo
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    gate = commands.add_parser("gate", help="retrieval-only hit rate on the GGH rows")
-    gate.add_argument("--ggh", type=Path, default=GGH_CSV)
-    gate.add_argument("--dsn", help="Postgres URL; default $DATABASE_URL, else the local compose service")
-    gate.add_argument("--out", type=Path)
     report = commands.add_parser("report", help="end-to-end hit rates per scheme and geography class")
-    source = report.add_mutually_exclusive_group(required=True)
-    source.add_argument("--ggh", type=Path)
-    source.add_argument("--adyen", type=Path)
-    report.add_argument("--merchant-country", help="ISO alpha-2; required with --adyen (the file has none)")
+    report.add_argument("--adyen", type=Path, required=True)
+    report.add_argument("--merchant-country", required=True, help="ISO alpha-2 (the file has none)")
     report.add_argument("--limit", type=int, help="usable rows to read")
     report.add_argument("--judge", action="store_true", help="also run the LLM (needs ANTHROPIC_API_KEY and LLM_MODEL)")
     report.add_argument("--dsn", help="Postgres URL; default $DATABASE_URL, else the local compose service")
@@ -186,22 +112,7 @@ def main() -> int:
     con = store.connect(args.dsn)
     embedder = rag.Embedder(store.get_meta(con)["model"])
 
-    if args.command == "gate":
-        result = run_gate(load_ggh(args.ggh), postgres_search_fn(con, embedder))
-        out = {"store": "postgres", **asdict(result)}
-        print(json.dumps({k: v for k, v in out.items() if k != "missed_rows"}), f"missed {len(result.missed_rows)} rows")
-        if args.out:
-            args.out.parent.mkdir(parents=True, exist_ok=True)
-            args.out.write_text(json.dumps(out, indent=2) + "\n")
-        return 0
-
-    skipped: dict[str, int] = {}
-    if args.adyen:
-        if not args.merchant_country:
-            parser.error("--adyen needs --merchant-country")
-        labeled, skipped = load_adyen(args.adyen, args.merchant_country.upper(), args.limit)
-    else:
-        labeled = load_ggh(args.ggh)[: args.limit]
+    labeled, skipped = load_adyen(args.adyen, args.merchant_country.upper(), args.limit)
     client = None
     if args.judge:
         from cost_audit.finder.judge import AnthropicClient
