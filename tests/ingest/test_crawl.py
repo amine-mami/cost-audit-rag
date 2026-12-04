@@ -5,14 +5,11 @@ import pytest
 from helpers import pdf_bytes
 
 from cost_audit.ingest.convert import card_type_hint, country_hint, effective_date_hint
-from cost_audit.ingest.corpus import Corpus, Source
-from cost_audit.ingest.crawl import (
-    SourceReport,
-    crawl_source,
-    load_sources,
-    summary_line,
-)
+from cost_audit.ingest.corpus import Corpus
+from cost_audit.ingest.crawl import crawl_source
 from cost_audit.ingest.fetch import Fetcher
+from cost_audit.ingest.models import Source, load_sources
+from cost_audit.ingest.report import SourceReport, summary_line
 
 HOST = "https://www.visa.example"
 LISTING = f"{HOST}/fees.html"

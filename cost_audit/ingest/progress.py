@@ -7,12 +7,22 @@ from __future__ import annotations
 
 import sys
 import time
-from collections.abc import Iterable, Sequence
-from typing import TextIO, TypeVar
+from collections.abc import Callable, Iterable, Sequence
+from typing import Any, TextIO, TypeVar
 
 from tqdm import tqdm
 
 T = TypeVar("T")
+Log = Callable[[str], None]
+Track = Callable[[Sequence[Any], str], Iterable[Any]]  # (items, description) -> items, drawn as a bar while iterated
+
+
+def no_log(message: str) -> None:
+    pass
+
+
+def no_track(items: Sequence[Any], description: str) -> Iterable[Any]:
+    return items
 
 
 class Progress:

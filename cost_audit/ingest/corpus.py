@@ -27,6 +27,7 @@ from cost_audit.ingest.convert import (
     pdf_to_markdown,
 )
 from cost_audit.ingest.fetch import Fetched, FetchError
+from cost_audit.ingest.models import Origin, Source
 
 MANIFEST_FIELDS = (
     "doc_id", "source_id", "publisher", "scheme", "region", "doc_type", "title", "document_title",
@@ -35,33 +36,6 @@ MANIFEST_FIELDS = (
     "http_last_modified", "content_type", "pages", "bytes", "sha256", "raw_path", "text_path",
     "first_seen_at", "last_seen_at", "archived_since",
 )
-
-
-@dataclass(frozen=True)
-class Source:
-    """One entry of sources/seeds.yaml."""
-
-    id: str
-    publisher: str
-    scheme: str
-    region: str
-    countries: list[str]
-    doc_type: str
-    url: str | None = None
-    via: str = "live"
-    follow: str | None = None
-    save_page: bool = False
-    title: str | None = None  # for the seed document itself, when its own title is unusable
-    notes: str | None = None
-
-
-@dataclass(frozen=True)
-class Origin:
-    """How a document was found: `via` (live, wayback, manual), the page that linked to it and the link's label."""
-
-    via: str
-    discovered_from: str | None = None
-    link_text: str = ""
 
 
 @dataclass(frozen=True)

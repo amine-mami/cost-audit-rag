@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-import re
 import time
 from dataclasses import dataclass
-from urllib.parse import unquote, urldefrag, urljoin, urlsplit
+from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
 import httpx
-from bs4 import BeautifulSoup
+
+from cost_audit.ingest.robots import block_reason, robots_policy
 
 USER_AGENT = "cost-audit-rag-crawler/0.1 (interchange fee research; honours robots.txt)"
 WAYBACK = "web.archive.org"
@@ -71,7 +71,7 @@ class Fetcher:
         if not self._allowed(target):
             raise self._robots_refusal(target)
         response = self._request(target)
-        block = _block_reason(response)
+        block = block_reason(response)
         if block:
             raise FetchError("blocked", f"{block} from {urlsplit(target).netloc}")
         if response.status_code != 200:
@@ -132,35 +132,19 @@ class Fetcher:
         origin = f"{parts.scheme}://{parts.netloc}"
         parser = self.robots.get(origin)
         if parser is None:
-            parser = self._read_robots(origin)
+            parser, unreadable = self._read_robots(origin)
+            if unreadable:
+                self.robots_unreadable[origin] = unreadable
             parser.modified()
             self.crawl_delay[parts.netloc] = float(parser.crawl_delay(USER_AGENT) or 0)
             self.robots[origin] = parser
         return parser.can_fetch(USER_AGENT, url)
 
-    def _read_robots(self, origin: str) -> RobotFileParser:
-        """The origin's policy, following urllib: 401/403 forbid everything, other 4xx mean no rules. A robots.txt
-        that could not be read (bot challenge, 5xx, network) forbids everything too and is recorded as unreadable."""
-        parser = RobotFileParser()
+    def _read_robots(self, origin: str) -> tuple[RobotFileParser, str | None]:
         try:
-            response = self._request(origin + "/robots.txt")
+            return robots_policy(self._request(origin + "/robots.txt"))
         except FetchError as error:
-            return self._forbid_all(parser, origin, str(error))
-        block = _block_reason(response)
-        if block:
-            return self._forbid_all(parser, origin, f"robots.txt: {block}")
-        if response.status_code == 200:
-            parser.parse(response.text.splitlines())
-        elif 400 <= response.status_code < 500:
-            parser.allow_all = True
-        else:
-            return self._forbid_all(parser, origin, f"robots.txt: HTTP {response.status_code}")
-        return parser
-
-    def _forbid_all(self, parser: RobotFileParser, origin: str, reason: str) -> RobotFileParser:
-        parser.disallow_all = True
-        self.robots_unreadable[origin] = reason
-        return parser
+            return robots_policy(None, str(error))
 
     def _request(self, url: str, params: dict | None = None) -> httpx.Response:
         host = urlsplit(url).netloc
@@ -191,38 +175,3 @@ class Fetcher:
 
 def _backoff(attempt: int) -> float:
     return 5 * 2**attempt
-
-
-def _block_reason(response: httpx.Response) -> str | None:
-    """Why the server refused an automated client, or None. AWS WAF answers its
-    JavaScript challenge with HTTP 202 and an empty body (EUR-Lex)."""
-    waf_action = response.headers.get("x-amzn-waf-action")
-    if waf_action:
-        return f"AWS WAF {waf_action} (HTTP {response.status_code})"
-    if response.status_code in (401, 403):
-        return f"HTTP {response.status_code}"
-    return None
-
-
-def discover_links(page: Fetched, pattern: re.Pattern[str]) -> dict[str, str]:
-    """Absolute URL → label, for links on `page` whose decoded URL matches `pattern`.
-    The label is the nearest preceding heading plus the link text, because link
-    texts alone are often "Download pdf" or "See more" (mastercard.com)."""
-    soup = BeautifulSoup(page.content, "lxml")
-    links: dict[str, str] = {}
-    for anchor in soup.find_all("a", href=True):
-        url = urldefrag(urljoin(page.url, anchor["href"].strip()))[0]
-        if not url.startswith("http") or not pattern.search(unquote(url)) or url in links:
-            continue
-        text = _clean_label(anchor.get_text(" ", strip=True) or anchor.get("aria-label") or anchor.get("title") or "")
-        heading = anchor.find_previous(["h1", "h2", "h3", "h4", "h5", "h6"])
-        context = _clean_label(heading.get_text(" ", strip=True)) if heading else ""
-        if context and context.lower() not in text.lower():
-            text = f"{context}: {text}" if text else context
-        links[url] = text
-    return links
-
-
-def _clean_label(text: str) -> str:
-    """Collapse whitespace and drop zero-width and direction marks."""
-    return " ".join(re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", text).split())
